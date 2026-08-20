@@ -4550,23 +4550,6 @@ body:has(#dashboardPanel.active) #dashboardPanel{
 
 
 
-/* =========================================================
-   v2.4.7 · Finance real outside-click backdrop
-   ========================================================= */
-.finance-outside-backdrop{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:9400;
-  background:rgba(4,7,11,.18);
-  -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation;
-}
-
-.finance-outside-backdrop.open{
-  display:block;
-}
-
 /* Open finance content must sit above backdrop */
 #purchaseFinancePanel:not(.purchase-mode-overview) #purchasePanel,
 #purchaseFinancePanel:not(.purchase-mode-overview) #monthlyPurchaseArea,
@@ -4588,9 +4571,7 @@ body:has(#dashboardPanel.active) #dashboardPanel{
 }
 
 @media(max-width:1023px){
-  .finance-outside-backdrop{
-    background:rgba(4,7,11,.12);
-  }
+  
 }
 
 
@@ -4608,9 +4589,7 @@ body:has(#dashboardPanel.active) #dashboardPanel{
     overflow-anchor:none !important;
   }
 
-  .finance-outside-backdrop{
-    overscroll-behavior:contain;
-  }
+  
 }
 
 
@@ -4624,15 +4603,7 @@ body:has(#dashboardPanel.active) #dashboardPanel{
     overflow:hidden !important;
   }
 
-  #financeOutsideBackdrop.open{
-    display:block !important;
-    position:fixed !important;
-    inset:0 !important;
-    z-index:9400 !important;
-    background:rgba(3,6,10,.58) !important;
-    backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);
-  }
+  
 
   #purchasePanel.finance-mobile-sheet-open,
   #monthlyPurchaseArea.finance-mobile-sheet-open,
@@ -4709,6 +4680,235 @@ body:has(#dashboardPanel.active) #dashboardPanel{
     #pricePanel.finance-mobile-sheet-open{
       animation:none !important;
     }
+  }
+}
+
+
+
+/* =========================================================
+   v2.4.10 · 两栏版库存 Modal 叠加修复
+   ========================================================= */
+
+/* All overlays are true viewport layers. */
+.modal-overlay{
+  position:fixed !important;
+  inset:0 !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  width:100vw !important;
+  max-width:none !important;
+  height:100vh !important;
+  height:100dvh !important;
+  box-sizing:border-box !important;
+  isolation:isolate !important;
+}
+
+/* Inventory is a dedicated full-screen modal layer. */
+#inventoryModal{
+  z-index:21000 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:10px !important;
+  overflow:hidden !important;
+  background:transparent !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+#inventoryModal > .modal-card{
+  position:relative !important;
+  z-index:2 !important;
+  width:min(620px,94vw) !important;
+  max-width:620px !important;
+  max-height:88dvh !important;
+  overflow-y:auto !important;
+  overflow-x:visible !important;
+  margin:auto !important;
+}
+
+/* Inventory child dialogs must always be above inventory itself. */
+#useStockModal,
+#stockHistoryModal,
+#inventoryEmojiModal{
+  z-index:22000 !important;
+  background:rgba(5,8,13,.82) !important;
+}
+
+/*
+  The inventory modal lives outside .app-container.
+  Hide the two-column application while inventory is open,
+  so no finance title/button/bottom-sheet can visually bleed through.
+*/
+body.inventory-modal-open .app-container{
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+/* Also suppress finance backdrop/sheets in case they were open before inventory. */
+body.inventory-modal-open 
+body.inventory-modal-open #purchasePanel.finance-mobile-sheet-open,
+body.inventory-modal-open #monthlyPurchaseArea.finance-mobile-sheet-open,
+body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
+  display:none !important;
+}
+
+body.inventory-modal-open{
+  overflow:hidden !important;
+}
+
+/* Mobile sizing */
+@media(max-width:1023px){
+  #inventoryModal{
+    padding:8px !important;
+  }
+
+  #inventoryModal > .modal-card{
+    width:94vw !important;
+    max-width:94vw !important;
+    max-height:90dvh !important;
+    border-radius:20px !important;
+  }
+}
+
+
+
+/* =========================================================
+   v2.4.11 · 库存打开 = 只显示库存
+   ========================================================= */
+
+/* 库存开启时，正常页面直接隐藏，不用黑幕遮。 */
+body.inventory-modal-open .app-container,
+body.inventory-modal-open .header,
+body.inventory-modal-open .v2-nav,
+body.inventory-modal-open .order-section,
+body.inventory-modal-open .right-rail,
+body.inventory-modal-open footer,
+body.inventory-modal-open #uiStatus,
+body.inventory-modal-open #apiStatus{
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+
+/* 采购 Bottom Sheet / backdrop 绝对不能和库存同时存在 */
+body.inventory-modal-open #purchasePanel.finance-mobile-sheet-open,
+body.inventory-modal-open #monthlyPurchaseArea.finance-mobile-sheet-open,
+body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
+  display:none !important;
+}
+
+/* 库存窗口自己保持正常 */
+body.inventory-modal-open #inventoryModal{
+  visibility:visible !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+  display:flex !important;
+  background:transparent !important;
+}
+
+/* 库存卡本身维持深色 App 风格 */
+body.inventory-modal-open #inventoryModal > .modal-card{
+  visibility:visible !important;
+  opacity:1 !important;
+  background:#151b23 !important;
+  border:1px solid #35404d !important;
+  box-shadow:0 20px 50px rgba(0,0,0,.28) !important;
+}
+
+/* 页面背景保留原本 night-mode 背景，不额外变黑 */
+body.inventory-modal-open{
+  overflow:hidden !important;
+}
+
+/* 二级库存窗口仍盖在库存上面 */
+#useStockModal,
+#stockHistoryModal,
+#inventoryEmojiModal{
+  z-index:22000 !important;
+}
+
+@media(max-width:1023px){
+  #inventoryModal{
+    padding:8px !important;
+    background:transparent !important;
+  }
+
+  #inventoryModal > .modal-card{
+    width:94vw !important;
+    max-width:94vw !important;
+    max-height:90dvh !important;
+    border-radius:20px !important;
+  }
+}
+
+
+
+/* =========================================================
+   v2.4.12 · 库存背景恢复半透明
+   ========================================================= */
+
+/* 底层页面恢复可见，但库存打开时不可操作。 */
+body.inventory-modal-open .app-container,
+body.inventory-modal-open .header,
+body.inventory-modal-open .v2-nav,
+body.inventory-modal-open .order-section,
+body.inventory-modal-open .right-rail,
+body.inventory-modal-open footer,
+body.inventory-modal-open #uiStatus,
+body.inventory-modal-open #apiStatus{
+  visibility:visible !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+}
+
+/* 库存使用半透明深色 backdrop，而不是完全黑或完全透明。 */
+body.inventory-modal-open #inventoryModal,
+#inventoryModal{
+  background:rgba(6,10,16,.58) !important;
+  backdrop-filter:blur(5px) !important;
+  -webkit-backdrop-filter:blur(5px) !important;
+}
+
+/* 库存卡维持清晰、不透明。 */
+body.inventory-modal-open #inventoryModal > .modal-card{
+  opacity:1 !important;
+  visibility:visible !important;
+  background:#151b23 !important;
+  border:1px solid #35404d !important;
+  box-shadow:0 22px 58px rgba(0,0,0,.34) !important;
+}
+
+/* Finance 弹层仍不能与库存同时出现。 */
+body.inventory-modal-open #purchasePanel.finance-mobile-sheet-open,
+body.inventory-modal-open #monthlyPurchaseArea.finance-mobile-sheet-open,
+body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
+  display:none !important;
+}
+
+
+
+/* =========================================================
+   v2.4.13 · 移除采购功能全屏 backdrop
+   ========================================================= */
+
+/* 不再使用记录采购 / 本月采购 / 价格比较背后的全屏透明层。 */
+#financeOutsideBackdrop,
+.finance-outside-backdrop{
+  display:none !important;
+  pointer-events:none !important;
+  background:transparent !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+
+/* 手机版功能框仍可作为 bottom sheet 显示，但背景页面不加遮罩。 */
+@media(max-width:1023px){
+  #purchasePanel.finance-mobile-sheet-open,
+  #monthlyPurchaseArea.finance-mobile-sheet-open,
+  #pricePanel.finance-mobile-sheet-open{
+    z-index:9500 !important;
   }
 }
 
@@ -4949,8 +5149,7 @@ body:has(#dashboardPanel.active) #dashboardPanel{
         <button type="button" class="finance-tool-btn" id="showPriceSearchBtn">💰 价格比较</button>
       </div>
     </div>
-<div id="financeOutsideBackdrop" class="finance-outside-backdrop" aria-hidden="true"></div>
-    <div id="purchaseDashboard" class="purchase-dashboard">
+<div id="purchaseDashboard" class="purchase-dashboard">
       <div class="purchase-dashboard-head">
         <div>
           <div class="today-dashboard-kicker">PURCHASE OVERVIEW</div>
@@ -6125,8 +6324,41 @@ function renderInventoryGrid(){
       const existing=getInventoryItem(name);if(existing){existing.qty=qty;existing.unit=unit;existing.category=category;}else inventory.push({id:'',name,qty,unit,category,emoji});
       await persistInventory();document.getElementById('inventoryName').value='';document.getElementById('inventoryQty').value='1';document.getElementById('inventoryEmojiInput').value='';
     }
-    function openInventoryModal(){renderInventoryGrid();document.getElementById('inventoryModal').style.display='flex';document.body.style.overflow='hidden';}
-    function closeInventoryModal(){document.getElementById('inventoryModal').style.display='none';document.body.style.overflow='';}
+    function openInventoryModal(){
+      // Inventory must be a single-view state.
+      if(typeof closePurchaseSubpage==='function'){
+        try{closePurchaseSubpage();}catch(_){}
+      }
+      if(typeof hideFinanceBackdrop==='function'){
+        try{hideFinanceBackdrop();}catch(_){}
+      }
+
+      document.body.classList.remove('finance-sheet-active');
+
+      ['purchasePanel','monthlyPurchaseArea','pricePanel'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el){
+          el.classList.remove('finance-mobile-sheet-open');
+          el.style.display='none';
+        }
+      });
+
+      renderInventoryGrid();
+
+      document.body.classList.add('inventory-modal-open');
+      document.body.style.overflow='hidden';
+
+      const modal=document.getElementById('inventoryModal');
+      if(modal)modal.style.display='flex';
+    }
+
+    function closeInventoryModal(){
+      const modal=document.getElementById('inventoryModal');
+      if(modal)modal.style.display='none';
+
+      document.body.classList.remove('inventory-modal-open');
+      document.body.style.overflow='';
+    }
     let inventoryUiInitialized=false;
     function initInventoryUI(){if(inventoryUiInitialized)return;inventoryUiInitialized=true;
       document.getElementById('openInventoryBtn').addEventListener('click',openInventoryModal);
@@ -6145,6 +6377,12 @@ function renderInventoryGrid(){
       document.getElementById('addInventoryItemBtn').addEventListener('click',addInventoryItemUI);
       document.getElementById('inventorySearch').addEventListener('input',renderInventoryGrid);
       document.getElementById('inventoryModal').addEventListener('click',e=>{if(e.target.id==='inventoryModal')closeInventoryModal();});
+      document.addEventListener('keydown',e=>{
+        const modal=document.getElementById('inventoryModal');
+        if(e.key==='Escape' && modal && modal.style.display!=='none'){
+          closeInventoryModal();
+        }
+      });
       updateInventoryCount();
     }
 
@@ -7227,17 +7465,11 @@ function renderInventoryGrid(){
     }
 
     function showFinanceBackdrop(){
-      const backdrop=document.getElementById('financeOutsideBackdrop');
-      if(!backdrop)return;
-      backdrop.classList.add('open');
-      backdrop.setAttribute('aria-hidden','false');
+      // v2.4.13: finance backdrop removed intentionally.
     }
 
     function hideFinanceBackdrop(){
-      const backdrop=document.getElementById('financeOutsideBackdrop');
-      if(!backdrop)return;
-      backdrop.classList.remove('open');
-      backdrop.setAttribute('aria-hidden','true');
+      // v2.4.13: finance backdrop removed intentionally.
     }
 
     function getOpenFinanceArea(){
@@ -7545,12 +7777,6 @@ function renderInventoryGrid(){
       document.getElementById('dashboardHomeBtn')?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')showTodayDashboard();});
       document.getElementById('dashboardHomeMiniBtn')?.addEventListener('click',showTodayDashboard);
       document.getElementById('purchaseRecordCloseBtn')?.addEventListener('click',e=>{
-        e.preventDefault();
-        e.stopPropagation();
-        if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
-        closePurchaseSubpage();
-      });
-      document.getElementById('financeOutsideBackdrop')?.addEventListener('click',e=>{
         e.preventDefault();
         e.stopPropagation();
         if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
@@ -8782,6 +9008,33 @@ function renderMenu() {
     document.addEventListener('DOMContentLoaded',fill,{once:true});
   }else{
     fill();
+  }
+})();
+</script>
+
+
+<script>
+(function inventoryModalStateSafety(){
+  function syncInventoryBodyState(){
+    const modal=document.getElementById('inventoryModal');
+    if(!modal)return;
+    const open=getComputedStyle(modal).display!=='none';
+    document.body.classList.toggle('inventory-modal-open',open);
+  }
+
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',()=>{
+      const modal=document.getElementById('inventoryModal');
+      if(!modal)return;
+      new MutationObserver(syncInventoryBodyState).observe(modal,{attributes:true,attributeFilter:['style','class']});
+      syncInventoryBodyState();
+    },{once:true});
+  }else{
+    const modal=document.getElementById('inventoryModal');
+    if(modal){
+      new MutationObserver(syncInventoryBodyState).observe(modal,{attributes:true,attributeFilter:['style','class']});
+      syncInventoryBodyState();
+    }
   }
 })();
 </script>
