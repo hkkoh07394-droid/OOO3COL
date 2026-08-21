@@ -45,7 +45,7 @@
     .subcat-btn { background: #e8f5e0; border: 1px solid #b7d3b0; border-radius: 30px; padding: 5px 12px; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: 0.2s; color: #2d4a36; }
     .subcat-btn.active { background: #2d6a4f; color: white; border-color: #2d6a4f; }
     .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 12px; }
-    .dish-card { background: white; border-radius: var(--radius-card); padding: 14px 8px 10px; box-shadow: var(--shadow-soft); transition: 0.2s; cursor: pointer; position: relative; border: 2px solid #e0f0d7; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 110px; justify-content: center; background: linear-gradient(145deg, #ffffff, #fbfef9); }
+    .dish-card { background: white; border-radius: var(--radius-card); padding: 14px 8px 10px; box-shadow: var(--shadow-soft); transition: 0.2s; cursor: pointer; position: relative; border: 2px solid #e0f0d7; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 60px; justify-content: center; background: linear-gradient(145deg, #ffffff, #fbfef9); }
     .dish-card:hover { transform: translateY(-4px); border-color: var(--spring-green); background: #fefffb; box-shadow: var(--shadow-glow); }
     .dish-card.selected { border: 3px solid var(--spring-deep); background: #f0f9ea; box-shadow: 0 10px 18px rgba(45,106,79,0.25); }
     .dish-name { font-weight: 700; font-size: 1rem; color: #1f462f; }
@@ -906,8 +906,8 @@
       background:#fff;
     }
     .recipe-ing-remove{
-      width:32px;
-      height:32px;
+      width:25px;
+      height:25px;
       border:1px solid #e1b9b9;
       border-radius:50%;
       background:#fff7f7;
@@ -3319,7 +3319,7 @@ textarea::placeholder{
   .order-section .selected-summary{
     width:100% !important;
     min-height:38px !important;
-    max-height:120px !important;
+    max-height:50px !important;
     padding:9px !important;
     background:#171e27 !important;
     border:1px solid #303b49 !important;
@@ -3790,9 +3790,9 @@ textarea::placeholder{
 }
 
 .sidebar-family-profile-card .family-add-toggle{
-  width:30px !important;
-  height:30px !important;
-  min-width:30px !important;
+  width:25px !important;
+  height:25px !important;
+  min-width:25px !important;
   font-size:1.1rem !important;
 }
 
@@ -4912,6 +4912,119 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   }
 }
 
+
+
+/* =========================================================
+   Tooltip visibility fix — desktop menu cards
+   ========================================================= */
+@media (hover:hover) and (pointer:fine){
+
+  #menuPanel,
+  #menuPanel .menu-grid,
+  #menuPanel #menuGrid{
+    overflow:visible !important;
+  }
+
+  #menuPanel .dish-card{
+    overflow:visible !important;
+    position:relative !important;
+    z-index:1 !important;
+  }
+
+  #menuPanel .dish-card:hover{
+    z-index:5000 !important;
+  }
+
+  #menuPanel .dish-card .tooltip-box{
+    position:absolute !important;
+    left:0 !important;
+    right:0 !important;
+    top:100% !important;
+    bottom:auto !important;
+    width:100% !important;
+    height:0 !important;
+    margin-top:5px !important;
+    overflow:visible !important;
+    pointer-events:none !important;
+    z-index:5001 !important;
+  }
+
+  #menuPanel .dish-card .tooltip-content{
+    display:block !important;
+    position:absolute !important;
+    top:0 !important;
+    left:6px !important;
+    right:auto !important;
+    bottom:auto !important;
+
+    width:180px !important;
+    max-width:min(180px,calc(100vw - 28px)) !important;
+    max-height:190px !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+
+    padding:9px 10px !important;
+    border-radius:11px !important;
+
+    background:rgba(18,23,31,.97) !important;
+    color:#eef2f6 !important;
+    border:1px solid #3a4655 !important;
+    box-shadow:0 12px 28px rgba(0,0,0,.48) !important;
+
+    font-size:11px !important;
+    line-height:1.42 !important;
+    font-weight:500 !important;
+    text-align:left !important;
+
+    white-space:normal !important;
+    word-break:break-word !important;
+    overflow-wrap:anywhere !important;
+
+    opacity:0 !important;
+    visibility:hidden !important;
+    transform:translateY(3px) !important;
+    transition:opacity .14s ease,transform .14s ease,visibility .14s !important;
+
+    pointer-events:none !important;
+    z-index:5002 !important;
+  }
+
+  #menuPanel .dish-card:hover .tooltip-content{
+    opacity:1 !important;
+    visibility:visible !important;
+    transform:translateY(0) !important;
+  }
+
+  #menuPanel .dish-card:nth-child(4n) .tooltip-content{
+    left:auto !important;
+    right:6px !important;
+  }
+
+  @media (max-width:1250px){
+    #menuPanel .dish-card:nth-child(4n-1) .tooltip-content{
+      left:auto !important;
+      right:6px !important;
+    }
+  }
+
+  #menuPanel .dish-card.tooltip-up .tooltip-box{
+    top:auto !important;
+    bottom:100% !important;
+    margin-top:0 !important;
+    margin-bottom:5px !important;
+  }
+
+  #menuPanel .dish-card.tooltip-up .tooltip-content{
+    top:auto !important;
+    bottom:0 !important;
+  }
+
+  #menuPanel .dish-card .tooltip-content::before,
+  #menuPanel .dish-card .tooltip-content::after{
+    display:none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5470,13 +5583,13 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
     <div style="margin-bottom:10px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <label style="font-weight:600;color:#28543c;font-size:.85rem;">食材及用量（整道菜 / 2人份）</label>
-        <button type="button" class="btn btn-outline" id="addNewDishIngredientBtn" style="padding:5px 9px;">＋ 食材</button>
+        <button type="button" class="btn btn-outline" id="addNewDishIngredientBtn" style="padding:2px 4px;">＋</button>
       </div>
       <div id="newDishIngredientRows" style="margin-top:7px;"></div>
     </div>
     <div class="form-group" style="margin-bottom:10px;"><label>推荐指数</label><select id="newDishRating"><option value="5">⭐⭐⭐⭐⭐ (5星)</option><option value="4" selected>⭐⭐⭐⭐ (4星)</option><option value="3">⭐⭐⭐ (3星)</option></select></div>
-    <div style="margin:8px 0; padding:10px; border-radius:18px; background:#f3faef; border:1px solid #d8ead0;">
-      <b style="color:#2d6a4f; font-size:.85rem;">🥗 每份营养（可选）</b>
+    <div class="nutrition-optional-card">
+      <b class="nutrition-optional-title">🥗 每份营养（可选）</b>
       <div class="v2-grid" style="margin-top:7px;">
         <div class="v2-field"><label>热量 kcal</label><input type="number" id="newDishCalories" min="0" step="0.1"></div>
         <div class="v2-field"><label>蛋白质 g</label><input type="number" id="newDishProtein" min="0" step="0.1"></div>
@@ -5503,7 +5616,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;">
       <b style="color:#2d6a4f;">🥕 食材及用量（整道菜 / 2人份）</b>
-      <button type="button" class="btn btn-outline" id="addRecipeIngredientBtn" style="padding:6px 10px;">＋ 食材</button>
+      <button type="button" class="btn btn-outline" id="addRecipeIngredientBtn" style="padding:2px 4px;">＋</button>
     </div>
     <div id="editRecipeIngredients"></div>
     <div class="v2-small" style="margin-top:7px;">
@@ -8093,7 +8206,7 @@ function renderInventoryGrid(){
       const box=document.getElementById('editRecipeIngredients');
 
       if(nameEl)nameEl.value=dish.name;
-      if(titleEl)titleEl.textContent=`📝 编辑菜谱 · ${dish.name}`;
+      if(titleEl)titleEl.textContent=`编辑菜谱 · ${dish.name}`;
       if(methodEl)methodEl.value=dish.method||'';
 
       if(box){
