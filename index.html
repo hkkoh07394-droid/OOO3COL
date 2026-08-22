@@ -5025,6 +5025,442 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   }
 }
 
+
+
+/* =========================================================
+   Edit recipe method: fixed-size input
+   ========================================================= */
+#editRecipeMethod{
+  width:100% !important;
+  height:118px !important;
+  min-height:118px !important;
+  max-height:118px !important;
+  resize:none !important;
+  overflow-y:auto !important;
+  box-sizing:border-box !important;
+}
+
+/* =========================================================
+   Dashboard date / lunar / weekday / time / weather
+   ========================================================= */
+#dashboardTodayDate{
+  margin-top:9px !important;
+  color:#aeb7c3 !important;
+  font-size:.68rem !important;
+}
+
+.dashboard-date-meta{
+  display:grid;
+  gap:7px;
+}
+
+.dashboard-date-primary,
+.dashboard-date-secondary{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 13px;
+}
+
+.dashboard-date-primary{
+  color:#eef2f6;
+}
+
+.dashboard-date-primary .dashboard-gregorian{
+  font-size:.92rem;
+  font-weight:850;
+  color:#f0f3f7;
+  letter-spacing:.01em;
+}
+
+.dashboard-date-lunar{
+  color:#c4ccd6;
+  font-weight:700;
+}
+
+.dashboard-date-lunar::before{
+  content:"🌙";
+  margin-right:5px;
+}
+
+.dashboard-date-secondary{
+  color:#9da8b5;
+  font-size:.66rem;
+  font-weight:650;
+}
+
+.dashboard-date-secondary span{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+
+.dashboard-weather{
+  color:#d9c38f !important;
+}
+
+.dashboard-weather.loading{
+  color:#788493 !important;
+}
+
+@media(max-width:600px){
+  #editRecipeMethod{
+    height:110px !important;
+    min-height:110px !important;
+    max-height:110px !important;
+  }
+
+  .dashboard-date-primary{
+    gap:6px 10px;
+  }
+
+  .dashboard-date-primary .dashboard-gregorian{
+    font-size:.82rem;
+  }
+
+  .dashboard-date-secondary{
+    gap:6px 10px;
+    font-size:.62rem;
+  }
+}
+
+
+.dashboard-date-meta{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:12px!important;white-space:nowrap!important}
+.dashboard-date-primary,.dashboard-date-secondary{display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:12px!important}
+#dashboardTodayDate{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
+#dashboardTodayDate::-webkit-scrollbar{display:none!important}
+@media(max-width:600px){
+.dashboard-date-meta,.dashboard-date-primary,.dashboard-date-secondary{gap:7px!important}
+.dashboard-date-primary .dashboard-gregorian{font-size:.72rem!important}
+.dashboard-date-lunar,.dashboard-date-secondary{font-size:.58rem!important}
+}
+
+
+/* =========================================================
+   Edit Recipe Nutrition fields
+   ========================================================= */
+.edit-recipe-nutrition-section{
+  margin-top:12px;
+  padding-top:11px;
+  border-top:1px solid #2b3542;
+}
+
+.edit-recipe-section-title{
+  margin-bottom:8px;
+  color:#cbd3dd;
+  font-size:.74rem;
+  font-weight:800;
+}
+
+.edit-recipe-nutrition-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+}
+
+.edit-recipe-nutrition-grid .form-group{
+  margin:0 !important;
+}
+
+.edit-recipe-nutrition-grid label{
+  display:block;
+  margin-bottom:4px;
+  font-size:.63rem !important;
+  color:#8e99a7 !important;
+}
+
+.edit-recipe-nutrition-grid input{
+  width:100% !important;
+  min-width:0 !important;
+  height:34px !important;
+  padding:6px 8px !important;
+  border-radius:10px !important;
+  font-size:.7rem !important;
+}
+
+@media(max-width:700px){
+  .edit-recipe-nutrition-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+
+
+/* =========================================================
+   v5.1 Edit Recipe layout refinement
+   ========================================================= */
+
+/* Give Edit Recipe enough horizontal room on desktop. */
+#editRecipeModal .modal-card{
+  width:min(780px,94vw) !important;
+  max-width:780px !important;
+  box-sizing:border-box !important;
+}
+
+/* 做法固定为约两行高度；内容多时内部滚动 */
+#editRecipeMethod{
+  width:100% !important;
+  height:58px !important;
+  min-height:58px !important;
+  max-height:58px !important;
+  resize:none !important;
+  overflow-y:auto !important;
+  box-sizing:border-box !important;
+  line-height:1.45 !important;
+}
+
+/* 营养资料 grid：彻底约束每格宽度，避免 input 互相覆盖 */
+#editRecipeModal .edit-recipe-nutrition-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:9px 10px !important;
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+
+#editRecipeModal .edit-recipe-nutrition-grid .form-group{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  margin:0 !important;
+  overflow:visible !important;
+}
+
+#editRecipeModal .edit-recipe-nutrition-grid input{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:36px !important;
+  box-sizing:border-box !important;
+  padding:6px 8px !important;
+}
+
+#editRecipeModal .edit-recipe-nutrition-grid label{
+  display:block !important;
+  max-width:100% !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+
+@media(max-width:700px){
+  #editRecipeModal .modal-card{
+    width:min(94vw,560px) !important;
+  }
+
+  #editRecipeModal .edit-recipe-nutrition-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+
+  #editRecipeMethod{
+    height:56px !important;
+    min-height:56px !important;
+    max-height:56px !important;
+  }
+}
+
+/* =========================================================
+   v5.1 Price Observation form
+   ========================================================= */
+#priceObservationPanel{
+  display:none;
+  margin-top:12px;
+  padding:13px;
+  border:1px solid #3f385d;
+  border-radius:17px;
+  background:linear-gradient(145deg,#1c1929,#171522);
+}
+
+#priceObservationPanel .price-observation-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+#priceObservationPanel .price-observation-head h3{
+  margin:0;
+  color:#d7cff4 !important;
+}
+
+#priceObservationPanel .price-observation-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px 10px;
+}
+
+#priceObservationPanel .price-observation-grid .v2-field{
+  min-width:0 !important;
+  width:100% !important;
+  margin:0 !important;
+}
+
+#priceObservationPanel .price-observation-grid .full-row{
+  grid-column:1/-1;
+}
+
+#priceObservationPanel input,
+#priceObservationPanel select,
+#priceObservationPanel textarea{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+}
+
+#priceObservationPanel .price-observation-actions{
+  display:flex;
+  gap:7px;
+  justify-content:flex-end;
+  margin-top:11px;
+}
+
+#showPriceObservationBtn{
+  background:#25223a !important;
+  border-color:#49436a !important;
+  color:#cbc3eb !important;
+}
+
+@media(max-width:600px){
+  #priceObservationPanel .price-observation-grid{
+    grid-template-columns:1fr;
+  }
+  #priceObservationPanel .price-observation-grid .full-row{
+    grid-column:auto;
+  }
+}
+
+
+/* v5.1.1 — 做法与「食材及用量」填写框同高度 */
+#editRecipeMethod{
+  height:auto !important;
+  min-height:126px !important;
+  max-height:126px !important;
+  resize:none !important;
+  overflow-y:auto !important;
+}
+@media(max-width:700px){
+  #editRecipeMethod{
+    height:auto !important;
+    min-height:126px !important;
+    max-height:126px !important;
+  }
+}
+
+
+
+/* v5.1.3 — Finance areas are separate pages, never stacked */
+#purchaseFinancePanel #purchasePanel,
+#purchaseFinancePanel #monthlyPurchaseArea,
+#purchaseFinancePanel #priceObservationPanel,
+#purchaseFinancePanel #pricePanel{
+  width:100% !important;
+  clear:both !important;
+}
+
+#purchaseFinancePanel.purchase-mode-overview #purchasePanel,
+#purchaseFinancePanel.purchase-mode-overview #monthlyPurchaseArea,
+#purchaseFinancePanel.purchase-mode-overview #priceObservationPanel,
+#purchaseFinancePanel.purchase-mode-overview #pricePanel{
+  display:none !important;
+}
+
+
+
+/* =========================================================
+   v5.1.4 首页库存提醒 — 横跨整排，显示更多库存
+   ========================================================= */
+#homeInventoryReminder,
+.home-inventory-reminder,
+.inventory-reminder-card,
+.dashboard-inventory-reminder{
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  max-width:none !important;
+}
+
+/* 库存项目改为多栏，充分使用加长后的空间 */
+#homeInventoryReminder .inventory-reminder-list,
+.home-inventory-reminder .inventory-reminder-list,
+.inventory-reminder-card .inventory-reminder-list,
+.dashboard-inventory-reminder .inventory-reminder-list{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:7px !important;
+  width:100% !important;
+}
+
+/* If actual list uses direct stock reminder item wrappers */
+#homeInventoryReminder .inventory-reminder-item,
+.home-inventory-reminder .inventory-reminder-item,
+.inventory-reminder-card .inventory-reminder-item{
+  min-width:0 !important;
+  width:100% !important;
+}
+
+@media(max-width:900px){
+  #homeInventoryReminder .inventory-reminder-list,
+  .home-inventory-reminder .inventory-reminder-list,
+  .inventory-reminder-card .inventory-reminder-list,
+  .dashboard-inventory-reminder .inventory-reminder-list{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+@media(max-width:600px){
+  #homeInventoryReminder .inventory-reminder-list,
+  .home-inventory-reminder .inventory-reminder-list,
+  .inventory-reminder-card .inventory-reminder-list,
+  .dashboard-inventory-reminder .inventory-reminder-list{
+    grid-template-columns:1fr !important;
+  }
+}
+
+
+
+/* =========================================================
+   v5.1.5 — 首页库存提醒真正横跨整排
+   ========================================================= */
+.today-dashboard-grid > .inventory-watch-card{
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+}
+
+/* 横跨后，库存项目使用更多横向空间 */
+.today-dashboard-grid > .inventory-watch-card .dashboard-inventory-watch{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  gap:7px !important;
+  width:100% !important;
+}
+
+.today-dashboard-grid > .inventory-watch-card .dashboard-inventory-row{
+  width:100% !important;
+  min-width:0 !important;
+  box-sizing:border-box !important;
+}
+
+/* 中等宽度两栏，手机一栏 */
+@media(max-width:900px){
+  .today-dashboard-grid > .inventory-watch-card .dashboard-inventory-watch{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
+@media(max-width:600px){
+  .today-dashboard-grid > .inventory-watch-card{
+    grid-column:1 !important;
+  }
+  .today-dashboard-grid > .inventory-watch-card .dashboard-inventory-watch{
+    grid-template-columns:1fr !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5260,6 +5696,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
         <button type="button" class="finance-tool-btn" id="showPurchaseEntryBtn">🧾 记录采购</button>
         <button type="button" class="finance-tool-btn" id="showMonthlyPurchaseBtn">📅 本月采购</button>
         <button type="button" class="finance-tool-btn" id="showPriceSearchBtn">💰 价格比较</button>
+        <button type="button" class="finance-tool-btn" id="showPriceObservationBtn">🏷️ 记录价格</button>
       </div>
     </div>
 <div id="purchaseDashboard" class="purchase-dashboard">
@@ -5365,6 +5802,93 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
         </div>
         <div id="monthlyPurchaseSummary"></div>
       </section>
+
+    <section id="priceObservationPanel" class="finance-section finance-tool-area">
+      <div class="price-observation-head">
+        <div>
+          <h3>🏷️ 记录看到的价格</h3>
+          <div class="v2-small">只记录价格，不计入采购，也不会增加库存。</div>
+        </div>
+        <button type="button" class="finance-area-close" id="closePriceObservationBtn">×</button>
+      </div>
+
+      <div class="price-observation-grid">
+        <div class="v2-field">
+          <label>日期</label>
+          <input id="observePriceDate" type="date">
+        </div>
+        <div class="v2-field">
+          <label>渠道类型</label>
+          <select id="observePriceSourceType">
+            <option value="Supermarket">Supermarket</option>
+            <option value="Online Store">Online Store</option>
+            <option value="Market">Market</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="v2-field">
+          <label>渠道 / 超市</label>
+          <select id="observePriceSource"></select>
+        </div>
+        <div class="v2-field">
+          <label>分店 / 店铺</label>
+          <select id="observePriceBranch"></select>
+        </div>
+
+        <div class="v2-field full-row">
+          <label>商品 / 食材</label>
+          <input id="observePriceItem" placeholder="例如 鸡蛋">
+        </div>
+
+        <div class="v2-field">
+          <label>标价 (RM)</label>
+          <input id="observePriceAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 4.00">
+        </div>
+        <div class="v2-field">
+          <label>商品单位</label>
+          <select id="observePriceUnit">
+            <option value="份">份</option>
+            <option value="包">包</option>
+            <option value="盒">盒</option>
+            <option value="袋">袋</option>
+            <option value="瓶">瓶</option>
+            <option value="个">个</option>
+          </select>
+        </div>
+
+        <div class="v2-field">
+          <label>每份规格</label>
+          <input id="observePricePackageSize" type="number" min="0" step="0.01" inputmode="decimal" placeholder="例如 10 / 500">
+        </div>
+        <div class="v2-field">
+          <label>规格单位</label>
+          <select id="observePriceMeasureUnit">
+            <option value="">不换算</option>
+            <option value="pcs">个 / pcs</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+            <option value="ml">ml</option>
+            <option value="L">L</option>
+          </select>
+        </div>
+
+        <div class="v2-field full-row">
+          <label>商品链接（可填）</label>
+          <input id="observePriceUrl" placeholder="https://...">
+        </div>
+        <div class="v2-field full-row">
+          <label>备注</label>
+          <input id="observePriceNote" placeholder="例如 会员价 / 促销至周日">
+        </div>
+      </div>
+
+      <div class="price-observation-actions">
+        <button type="button" class="btn btn-outline" id="clearPriceObservationBtn">清空</button>
+        <button type="button" class="btn" id="savePriceObservationBtn">🏷️ 保存价格</button>
+      </div>
+    </section>
+
 <section id="pricePanel" class="finance-section price-section finance-tool-area" style="display:none;">
     <div class="finance-tool-area-head">
       <h3 style="margin:0;">💰 价格比较</h3>
@@ -5622,7 +6146,42 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
     <div class="v2-small" style="margin-top:7px;">
       只有填写了明确数量的食材才会在“最终菜单确认”后自动扣库存。未填写数量不会自动扣。
     </div>
-    <div class="modal-actions">
+    
+      <div class="edit-recipe-nutrition-section">
+        <div class="edit-recipe-section-title">🥗 营养资料（整道菜 / 2人份）</div>
+        <div class="edit-recipe-nutrition-grid">
+          <div class="form-group">
+            <label>🔥 热量 (kcal)</label>
+            <input id="editRecipeCalories" type="number" min="0" step="1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label>🥚 蛋白质 (g)</label>
+            <input id="editRecipeProtein" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label>🍚 碳水 (g)</label>
+            <input id="editRecipeCarbs" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label>🥑 脂肪 (g)</label>
+            <input id="editRecipeFat" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label>🌾 纤维 (g)</label>
+            <input id="editRecipeFiber" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label>🥬 蔬菜份数</label>
+            <input id="editRecipeVeggie" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label>🍎 水果份数</label>
+            <input id="editRecipeFruit" type="number" min="0" step="0.1" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+
+<div class="modal-actions">
       <button class="btn-modal-cancel" id="cancelEditRecipeBtn">取消</button>
       <button class="btn-modal-confirm" id="saveEditRecipeBtn">💾 保存菜谱</button>
     </div>
@@ -5646,7 +6205,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzPDot_RJf1USEACPCYHEcuTPcfyDbSe7M2cGR2WkYn1CvxMt3K-vNEKff_zktgmlw/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxRD4eH-8Fm1svLvaxUgdLJPn9CTw7sae-UQ9W17WBcCWG9okO6pj6Phr5-iKPy-AQ/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
@@ -7242,10 +7801,16 @@ function renderInventoryGrid(){
     function closeAllFinanceModes(){
       const purchase=document.getElementById('purchasePanel');
       const monthly=document.getElementById('monthlyPurchaseArea');
+      const observation=document.getElementById('priceObservationPanel');
       const price=document.getElementById('pricePanel');
-      if(purchase) purchase.style.display='none';
-      if(monthly) monthly.style.display='none';
-      if(price) price.style.display='none';
+
+      [purchase,monthly,observation,price].forEach(area=>{
+        if(!area)return;
+        area.style.display='none';
+        area.classList.remove('finance-mobile-sheet-open');
+      });
+
+      document.body.classList.remove('finance-sheet-active');
       document.querySelectorAll('.finance-tool-btn').forEach(b=>b.classList.remove('active'));
     }
 
@@ -7589,6 +8154,7 @@ function renderInventoryGrid(){
       const areas=[
         document.getElementById('purchasePanel'),
         document.getElementById('monthlyPurchaseArea'),
+        document.getElementById('priceObservationPanel'),
         document.getElementById('pricePanel')
       ].filter(Boolean);
 
@@ -7606,7 +8172,8 @@ function renderInventoryGrid(){
       const monthly=document.getElementById('monthlyPurchaseArea');
       const price=document.getElementById('pricePanel');
 
-      [purchase,monthly,price].forEach(area=>{
+      const observation=document.getElementById('priceObservationPanel');
+      [purchase,monthly,observation,price].forEach(area=>{
         if(!area)return;
         area.classList.remove('finance-mobile-sheet-open');
         area.style.display='none';
@@ -7626,7 +8193,7 @@ function renderInventoryGrid(){
       const panel=document.getElementById('purchaseFinancePanel');
       if(!panel)return;
 
-      if(typeof hideAllFinanceAreas==='function')hideAllFinanceAreas();
+      closeAllFinanceModes();
 
       panel.classList.add('purchase-mode-overview');
       renderPurchaseDashboard();
@@ -7796,6 +8363,132 @@ function renderInventoryGrid(){
       }
     }
 
+
+    let dashboardWeatherCache={text:'',at:0,pending:false};
+
+    function chineseLunarMonthDay(date){
+      try{
+        // Modern browsers support the Chinese calendar directly.
+        const parts=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{
+          month:'long',
+          day:'numeric'
+        }).formatToParts(date);
+
+        let month=parts.find(p=>p.type==='month')?.value||'';
+        let day=parts.find(p=>p.type==='day')?.value||'';
+
+        // Some engines may return day as Arabic digits. Convert to traditional lunar day names.
+        const lunarDayNames=[
+          '','初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+          '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+          '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'
+        ];
+
+        if(/^\d+$/.test(day)){
+          day=lunarDayNames[Number(day)]||day;
+        }
+
+        // Normalize a possible "7月" result into "七月".
+        const monthMap={'1':'一','2':'二','3':'三','4':'四','5':'五','6':'六','7':'七','8':'八','9':'九','10':'十','11':'十一','12':'十二'};
+        const mm=String(month).match(/^(\d+)月$/);
+        if(mm)month=(monthMap[mm[1]]||mm[1])+'月';
+
+        return `${month}${day}` || '农历';
+      }catch(_){
+        return '农历';
+      }
+    }
+
+    function dashboardClockText(date){
+      return date.toLocaleTimeString('zh-CN',{
+        hour:'2-digit',
+        minute:'2-digit',
+        hour12:false
+      });
+    }
+
+    function renderDashboardDateMeta(weatherText){
+      const el=document.getElementById('dashboardTodayDate');
+      if(!el)return;
+
+      const now=new Date();
+      const y=now.getFullYear();
+      const m=now.getMonth()+1;
+      const d=now.getDate();
+      const weekday=now.toLocaleDateString('zh-CN',{weekday:'long'});
+      const lunar=chineseLunarMonthDay(now);
+      const clock=dashboardClockText(now);
+      const weather=weatherText || dashboardWeatherCache.text || '天气 --';
+
+      el.innerHTML=`
+        <div class="dashboard-date-meta">
+          <div class="dashboard-date-primary">
+            <span class="dashboard-gregorian">📅 ${y}年${m}月${d}日</span>
+            <span class="dashboard-date-lunar">${escapeHtml(lunar)}</span>
+          </div>
+          <div class="dashboard-date-secondary">
+            <span>🗓️ ${escapeHtml(weekday)}</span>
+            <span>🕒 ${escapeHtml(clock)}</span>
+            <span class="dashboard-weather ${weather==='天气 --'?'loading':''}">🌤️ ${escapeHtml(weather)}</span>
+          </div>
+        </div>`;
+    }
+
+    async function updateDashboardWeather(){
+      const fresh=Date.now()-dashboardWeatherCache.at < 15*60*1000;
+      if(fresh && dashboardWeatherCache.text){
+        renderDashboardDateMeta(dashboardWeatherCache.text);
+        return;
+      }
+      if(dashboardWeatherCache.pending)return;
+
+      dashboardWeatherCache.pending=true;
+      renderDashboardDateMeta(dashboardWeatherCache.text||'天气 --');
+
+      try{
+        if(!navigator.geolocation)throw new Error('geolocation unavailable');
+
+        const pos=await new Promise((resolve,reject)=>{
+          navigator.geolocation.getCurrentPosition(resolve,reject,{
+            enableHighAccuracy:false,
+            timeout:6000,
+            maximumAge:30*60*1000
+          });
+        });
+
+        const lat=pos.coords.latitude;
+        const lon=pos.coords.longitude;
+        const url=`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code&timezone=auto`;
+
+        const res=await fetch(url,{cache:'no-store'});
+        if(!res.ok)throw new Error('weather request failed');
+
+        const data=await res.json();
+        const temp=Math.round(Number(data?.current?.temperature_2m));
+        const code=Number(data?.current?.weather_code);
+
+        const weatherName =
+          code===0?'晴':
+          [1,2].includes(code)?'晴间多云':
+          code===3?'多云':
+          [45,48].includes(code)?'雾':
+          [51,53,55,56,57].includes(code)?'毛毛雨':
+          [61,63,65,66,67,80,81,82].includes(code)?'雨':
+          [71,73,75,77,85,86].includes(code)?'雪':
+          [95,96,99].includes(code)?'雷雨':'';
+
+        dashboardWeatherCache.text=
+          Number.isFinite(temp) ? `${weatherName?weatherName+' ':''}${temp}°C` : '天气 --';
+        dashboardWeatherCache.at=Date.now();
+      }catch(_){
+        dashboardWeatherCache.text='天气 --';
+        dashboardWeatherCache.at=Date.now();
+      }finally{
+        dashboardWeatherCache.pending=false;
+        renderDashboardDateMeta(dashboardWeatherCache.text);
+      }
+    }
+
     function renderTodayDashboard(){
       const today=smartTodayKey();
       const now=new Date();
@@ -7804,14 +8497,8 @@ function renderInventoryGrid(){
       const diner=document.getElementById('sidebarPersonSelect')?.value||document.getElementById('personSelect')?.value||'';
       const greet=document.getElementById('dashboardGreeting');
       if(greet)greet.textContent=`${greeting}${diner?'，'+diner:''}`;
-      const dateEl=document.getElementById('dashboardTodayDate');
-      if(dateEl){
-        const y=now.getFullYear();
-        const m=now.getMonth()+1;
-        const d=now.getDate();
-        const w=now.toLocaleDateString('zh-CN',{weekday:'long'});
-        dateEl.textContent=`${y}年${m}月${d}日 ${w}`;
-      }
+      renderDashboardDateMeta();
+      updateDashboardWeather();
 
       const todayMenus=(finalDecisions||[]).filter(x=>x.selected&&x.date===today);
       const seenToday=new Set();
@@ -7870,12 +8557,149 @@ function renderInventoryGrid(){
       if(inventoryBox){
         const hidden=new Set(['调味','饮料','饮品','零食']);
         const low=(inventory||[]).filter(x=>!hidden.has(String(x.category||''))&&Number(x.qty||0)<=1)
-          .sort((a,b)=>Number(a.qty||0)-Number(b.qty||0)||smartNameSort(a.name,b.name)).slice(0,5);
+          .sort((a,b)=>Number(a.qty||0)-Number(b.qty||0)||smartNameSort(a.name,b.name)).slice(0,12);
         inventoryBox.innerHTML=low.length?low.map(x=>`
           <div class="dashboard-inventory-row">
             <div><b>${getIngredientEmoji(x)} ${escapeHtml(x.name)}</b><span>当前库存</span></div>
             <strong style="color:#e3a96d;font-size:.68rem;">${Number(x.qty||0)}${escapeHtml(x.unit||'')}</strong>
           </div>`).join(''):'<div class="smart-empty">暂无明显低库存食材。</div>';
+      }
+    }
+
+
+
+    function renderObservationSourceOptions(){
+      const type=document.getElementById('observePriceSourceType')?.value||'Supermarket';
+      const sourceEl=document.getElementById('observePriceSource');
+      const branchEl=document.getElementById('observePriceBranch');
+      if(!sourceEl||!branchEl)return;
+
+      const sourceNames=[...new Set(
+        (stores||[])
+          .filter(s=>String(s.sourceType||'')===type)
+          .map(s=>String(s.source||'').trim())
+          .filter(Boolean)
+      )].sort(smartNameSort);
+
+      sourceEl.innerHTML='<option value="">请选择渠道</option>'+
+        sourceNames.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+
+      branchEl.innerHTML='<option value="">不指定分店</option>';
+    }
+
+    function updateObservationBranchOptions(){
+      const type=document.getElementById('observePriceSourceType')?.value||'';
+      const source=document.getElementById('observePriceSource')?.value||'';
+      const branchEl=document.getElementById('observePriceBranch');
+      if(!branchEl)return;
+
+      const branches=[...new Set(
+        (stores||[])
+          .filter(s=>String(s.sourceType||'')===type && String(s.source||'')===source)
+          .map(s=>String(s.branch||'').trim())
+          .filter(Boolean)
+      )].sort(smartNameSort);
+
+      branchEl.innerHTML='<option value="">不指定分店</option>'+
+        branches.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+    }
+
+    function clearPriceObservationForm(){
+      const today=formatDate(new Date());
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value;};
+      set('observePriceDate',today);
+      set('observePriceSourceType','Supermarket');
+      renderObservationSourceOptions();
+      set('observePriceItem','');
+      set('observePriceAmount','');
+      set('observePriceUnit','份');
+      set('observePricePackageSize','');
+      set('observePriceMeasureUnit','');
+      set('observePriceUrl','');
+      set('observePriceNote','');
+    }
+
+    function showPriceObservationMode(){
+      const panel=document.getElementById('purchaseFinancePanel');
+      if(panel)panel.classList.remove('purchase-mode-overview');
+
+      closeAllFinanceModes();
+
+      const area=document.getElementById('priceObservationPanel');
+      if(!area)return;
+
+      area.style.display='block';
+      clearPriceObservationForm();
+      renderObservationSourceOptions();
+
+      document.getElementById('showPriceObservationBtn')?.classList.add('active');
+
+      if(typeof activateMobileFinanceSheet==='function'){
+        activateMobileFinanceSheet(area);
+      }
+    }
+
+    async function savePriceObservationUI(){
+      const val=id=>document.getElementById(id)?.value||'';
+      const date=val('observePriceDate');
+      const sourceType=val('observePriceSourceType');
+      const source=val('observePriceSource');
+      const branch=val('observePriceBranch');
+      const item=val('observePriceItem').trim();
+      const unit=val('observePriceUnit');
+      const unitPrice=Number(val('observePriceAmount')||0);
+      const packageSize=Number(val('observePricePackageSize')||0);
+      const measureUnit=val('observePriceMeasureUnit');
+      const url=val('observePriceUrl').trim();
+      const note=val('observePriceNote').trim();
+
+      if(!item)return alert('请输入商品 / 食材');
+      if(!source)return alert('请选择渠道 / 超市');
+      if(!(unitPrice>=0))return alert('请输入正确价格');
+
+      const btn=document.getElementById('savePriceObservationBtn');
+      setSavingState(btn,true,'保存中…');
+
+      try{
+        await apiRequest('savePriceObservation',{
+          observation:{
+            date,sourceType,source,branch,item,unit,unitPrice,
+            packageSize,measureUnit,url,note
+          }
+        });
+
+        const data=await apiRequest('getPurchases');
+        if(Array.isArray(data.purchases))purchases=data.purchases;
+        if(Array.isArray(data.priceHistory))priceHistory=data.priceHistory;
+
+        clearPriceObservationForm();
+        alert('✅ 价格已记录；不会加入采购或库存');
+      }catch(e){
+        alert('记录价格失败：'+e.message);
+      }finally{
+        setSavingState(btn,false);
+      }
+    }
+
+
+    
+    function setOrderDateRange(){
+      const el=document.getElementById('orderDate');
+      if(!el)return;
+
+      const today=new Date();
+      const minDate=new Date(today);
+      minDate.setDate(today.getDate()-7);
+
+      const maxDate=new Date(today);
+      maxDate.setDate(today.getDate()+7);
+
+      el.min=formatDate(minDate);
+      el.max=formatDate(maxDate);
+
+      // If current value is outside range, reset to today.
+      if(!el.value || el.value<el.min || el.value>el.max){
+        el.value=formatDate(today);
       }
     }
 
@@ -7973,7 +8797,13 @@ function renderInventoryGrid(){
       document.getElementById('showPurchaseEntryBtn')?.addEventListener('click',showPurchaseEntryMode);
       document.getElementById('showMonthlyPurchaseBtn')?.addEventListener('click',showMonthlyPurchaseMode);
       document.getElementById('showPriceSearchBtn')?.addEventListener('click',showPriceCompareMode);
-                        document.querySelectorAll('[data-close-finance]').forEach(btn=>btn.addEventListener('click',()=>showFinanceLanding()));
+      document.getElementById('showPriceObservationBtn')?.addEventListener('click',showPriceObservationMode);
+      document.getElementById('closePriceObservationBtn')?.addEventListener('click',showPurchaseOverview);
+      document.getElementById('clearPriceObservationBtn')?.addEventListener('click',clearPriceObservationForm);
+      document.getElementById('savePriceObservationBtn')?.addEventListener('click',savePriceObservationUI);
+      document.getElementById('observePriceSourceType')?.addEventListener('change',renderObservationSourceOptions);
+      document.getElementById('observePriceSource')?.addEventListener('change',updateObservationBranchOptions);
+                        document.querySelectorAll('[data-close-finance]').forEach(btn=>btn.addEventListener('click',()=>showPurchaseOverview()));
       document.getElementById('comparePriceBtn').addEventListener('click',renderPriceComparison);
       document.getElementById('priceSearchItem').addEventListener('keydown',e=>{if(e.key==='Enter')renderPriceComparison();});
       document.getElementById('purchaseSource').addEventListener('change',()=>updatePurchaseBranchOptions());
@@ -7981,7 +8811,7 @@ function renderInventoryGrid(){
       document.getElementById('cancelQuickSourceBtn')?.addEventListener('click',()=>document.getElementById('quickSourceModal').style.display='none');
       document.getElementById('saveQuickSourceBtn')?.addEventListener('click',saveQuickSource);
       document.getElementById('quickSourceModal')?.addEventListener('click',e=>{if(e.target.id==='quickSourceModal')e.currentTarget.style.display='none';});
-      document.getElementById('closePriceModeBtn')?.addEventListener('click',showFinanceLanding);
+      document.getElementById('closePriceModeBtn')?.addEventListener('click',showPurchaseOverview);
       document.getElementById('quickAddBranchBtn').addEventListener('click',openQuickBranchModal);
       document.getElementById('cancelQuickBranchBtn').addEventListener('click',()=>document.getElementById('quickBranchModal').style.display='none');
       document.getElementById('saveQuickBranchBtn').addEventListener('click',saveQuickBranch);
@@ -8196,6 +9026,49 @@ function renderInventoryGrid(){
       })).filter(x=>x.name);
     }
 
+
+    function getEditableDishNutrition(dishName){
+      const dish=(dishCatalog||[]).find(d=>d.name===dishName)||{};
+      const recipe=(dishRecipes||[]).find(r=>r.dish===dishName)||{};
+      const nutrition=(nutritionRecords||[]).find(n=>n.dish===dishName)||{};
+
+      const pick=(key)=>{
+        const rv=Number(recipe[key]);
+        if(Number.isFinite(rv) && rv!==0)return rv;
+        const dv=Number(dish[key]);
+        if(Number.isFinite(dv) && dv!==0)return dv;
+        const nv=Number(nutrition[key]);
+        if(Number.isFinite(nv))return nv;
+        return 0;
+      };
+
+      return {
+        calories:pick('calories'),
+        protein:pick('protein'),
+        carbs:pick('carbs'),
+        fat:pick('fat'),
+        fiber:pick('fiber'),
+        veggieServings:pick('veggieServings'),
+        fruitServings:pick('fruitServings')
+      };
+    }
+
+    function setEditRecipeNutritionFields(n={}){
+      const values={
+        editRecipeCalories:n.calories,
+        editRecipeProtein:n.protein,
+        editRecipeCarbs:n.carbs,
+        editRecipeFat:n.fat,
+        editRecipeFiber:n.fiber,
+        editRecipeVeggie:n.veggieServings,
+        editRecipeFruit:n.fruitServings
+      };
+      Object.entries(values).forEach(([id,value])=>{
+        const el=document.getElementById(id);
+        if(el)el.value=(value===0 || value) ? value : '';
+      });
+    }
+
     function openEditRecipeModal(dishName){
       const dish=dishCatalog.find(d=>d.name===dishName);
       if(!dish)return;
@@ -8207,7 +9080,9 @@ function renderInventoryGrid(){
 
       if(nameEl)nameEl.value=dish.name;
       if(titleEl)titleEl.textContent=`编辑菜谱 · ${dish.name}`;
-      if(methodEl)methodEl.value=dish.method||'';
+      const recipe=(dishRecipes||[]).find(r=>r.dish===dishName);
+      if(methodEl)methodEl.value=(recipe&&recipe.method)||dish.method||'';
+      setEditRecipeNutritionFields(getEditableDishNutrition(dishName));
 
       if(box){
         box.innerHTML='';
@@ -8230,6 +9105,14 @@ function renderInventoryGrid(){
       const method=document.getElementById('editRecipeMethod')?.value.trim()||'';
       const ingredients=readIngredientRows('editRecipeIngredients');
 
+      const calories=Number(document.getElementById('editRecipeCalories')?.value||0);
+      const protein=Number(document.getElementById('editRecipeProtein')?.value||0);
+      const carbs=Number(document.getElementById('editRecipeCarbs')?.value||0);
+      const fat=Number(document.getElementById('editRecipeFat')?.value||0);
+      const fiber=Number(document.getElementById('editRecipeFiber')?.value||0);
+      const veggieServings=Number(document.getElementById('editRecipeVeggie')?.value||0);
+      const fruitServings=Number(document.getElementById('editRecipeFruit')?.value||0);
+
       if(!dishName||!method)return alert('菜名和做法不能为空');
       if(!ingredients.length)return alert('请至少保留一种食材');
 
@@ -8239,18 +9122,44 @@ function renderInventoryGrid(){
       try{
         const data=await apiRequest(
           'saveDishRecipe',
-          {recipe:{dish:dishName,method,ingredients}},
+          {recipe:{
+            dish:dishName,
+            method,
+            ingredients,
+            calories,
+            protein,
+            carbs,
+            fat,
+            fiber,
+            veggieServings,
+            fruitServings
+          }},
           'getDishRecipes'
         );
 
         dishRecipes=Array.isArray(data.dishRecipes)?data.dishRecipes:dishRecipes;
+        if(Array.isArray(data.nutritionRecords))nutritionRecords=data.nutritionRecords;
 
         const dish=dishCatalog.find(d=>d.name===dishName);
         if(dish){
           dish.method=method;
           dish.ingredientDetails=ingredients;
           dish.ingredients=ingredients.map(x=>x.name);
+          dish.calories=calories;
+          dish.protein=protein;
+          dish.carbs=carbs;
+          dish.fat=fat;
+          dish.fiber=fiber;
+          dish.veggieServings=veggieServings;
+          dish.fruitServings=fruitServings;
         }
+
+        const nutritionIndex=(nutritionRecords||[]).findIndex(n=>n.dish===dishName);
+        const nutritionRow={
+          dish:dishName,calories,protein,carbs,fat,fiber,veggieServings,fruitServings
+        };
+        if(nutritionIndex>=0)nutritionRecords[nutritionIndex]=nutritionRow;
+        else nutritionRecords.push(nutritionRow);
 
         closeEditRecipeModal();
         renderMenu();
@@ -8581,6 +9490,7 @@ function renderMenu() {
         renderShoppingList();
         renderFinalDecisions();
         initV2UI();
+        setOrderDateRange();
         setOrderControlsForPanel('dashboardPanel');
         showTodayDashboard();
         syncSidebarPersonSelector();
@@ -9108,13 +10018,9 @@ function renderMenu() {
     const greet=document.getElementById('dashboardGreeting');
     if(greet)greet.textContent=greeting+(diner?'，'+diner:'');
 
-    const date=document.getElementById('dashboardTodayDate');
-    if(date){
-      const y=now.getFullYear();
-      const m=now.getMonth()+1;
-      const d=now.getDate();
-      const w=now.toLocaleDateString('zh-CN',{weekday:'long'});
-      date.textContent=`${y}年${m}月${d}日 ${w}`;
+    if(typeof renderDashboardDateMeta==='function'){
+      renderDashboardDateMeta();
+      if(typeof updateDashboardWeather==='function')updateDashboardWeather();
     }
   }
   if(document.readyState==='loading'){
@@ -9150,6 +10056,57 @@ function renderMenu() {
     }
   }
 })();
+</script>
+
+
+<script>
+(function dashboardClockRefresh(){
+  function tick(){
+    if(typeof renderDashboardDateMeta==='function'){
+      renderDashboardDateMeta();
+    }
+  }
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',tick,{once:true});
+  }else{
+    tick();
+  }
+  setInterval(tick,30000);
+})();
+
+
+/* v5.1.4 inventory reminder layout hook */
+function enhanceHomeInventoryReminderLayout(){
+  const heading=[...document.querySelectorAll('h2,h3,h4,.dashboard-card-title,.card-title,strong')]
+    .find(el=>String(el.textContent||'').includes('库存提醒'));
+
+  if(!heading)return;
+
+  const card=heading.closest('.dashboard-card,.home-card,.summary-card,.panel-card,.card') || heading.parentElement?.parentElement;
+  if(!card)return;
+
+  card.classList.add('home-inventory-reminder');
+
+  const candidates=[...card.querySelectorAll('div')].filter(el=>{
+    const children=[...el.children];
+    return children.length>=2 && children.some(c=>{
+      const t=String(c.textContent||'');
+      return t.includes('当前库存') || /\\d+\\s*(个|包|瓶|盒|袋|份|g|kg|ml|L)/i.test(t);
+    });
+  });
+
+  if(candidates.length){
+    const list=candidates.sort((a,b)=>b.children.length-a.children.length)[0];
+    list.classList.add('inventory-reminder-list');
+    [...list.children].forEach(el=>el.classList.add('inventory-reminder-item'));
+  }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(enhanceHomeInventoryReminderLayout,250);
+  setTimeout(enhanceHomeInventoryReminderLayout,1200);
+});
+
 </script>
 
 </body>
