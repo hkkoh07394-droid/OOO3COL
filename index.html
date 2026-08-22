@@ -3069,11 +3069,14 @@ textarea::placeholder{
 }
 
 /* Hide the order controls cleanly when switching away from Menu */
-.order-section[style*="display: none"]{
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  min-height:0 !important;
+@media(max-width:1023px){
+  .order-section[style*="display: none"],
+  .order-section.order-section-hidden{
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    min-height:0 !important;
+  }
 }
 
 /* Desktop record page layout */
@@ -5199,10 +5202,10 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
 
 /* 做法固定为约两行高度；内容多时内部滚动 */
 #editRecipeMethod{
-  width:100% !important;
-  height:58px !important;
-  min-height:58px !important;
-  max-height:58px !important;
+  width:250% !important;
+  height:40px !important;
+  min-height:40px !important;
+  max-height:40px !important;
   resize:none !important;
   overflow-y:auto !important;
   box-sizing:border-box !important;
@@ -5461,6 +5464,459 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   }
 }
 
+
+
+/* =========================================================
+   v5.1.9 FINAL SIDEBAR OVERRIDE
+   Based directly on Pasted text(8)
+   Target: upper navigation card + lower order card same style
+   ========================================================= */
+@media(min-width:1024px){
+
+  /* Keep one fixed sidebar column for BOTH cards */
+  .app-container{
+    grid-template-columns:210px minmax(0,1fr) !important;
+    grid-template-rows:auto auto auto auto 1fr !important;
+    gap:12px 14px !important;
+    align-items:start !important;
+  }
+
+  /* =====================================================
+     SAME OUTER CARD
+     ===================================================== */
+  .v2-nav,
+  .order-section{
+    grid-column:1 !important;
+    width:210px !important;
+    min-width:210px !important;
+    max-width:210px !important;
+
+    box-sizing:border-box !important;
+
+    position:relative !important;
+    inset:auto !important;
+    top:auto !important;
+
+    margin:0 !important;
+    padding:10px !important;
+
+    background:#141a21 !important;
+    background-image:none !important;
+
+    border:1px solid #2c3642 !important;
+    border-radius:20px !important;
+
+    box-shadow:0 10px 24px rgba(0,0,0,.16) !important;
+  }
+
+  .v2-nav{
+    grid-row:2 !important;
+
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+
+    gap:4px !important;
+
+    overflow:visible !important;
+  }
+
+  .order-section{
+    grid-row:3 !important;
+
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+
+    gap:8px !important;
+  }
+
+  /* Hide the obsolete separate sidebar-person card.
+     The real person selector stays inside .order-section. */
+  .sidebar-person-card{
+    display:none !important;
+  }
+
+  /* =====================================================
+     UPPER NAV ITEMS
+     ===================================================== */
+  .v2-nav button{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    height:48px !important;
+    min-height:48px !important;
+
+    margin:0 !important;
+    padding:0 13px !important;
+
+    box-sizing:border-box !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:10px !important;
+
+    border:1px solid transparent !important;
+    border-radius:14px !important;
+
+    background:transparent !important;
+    background-image:none !important;
+
+    color:#b9c2cf !important;
+    box-shadow:none !important;
+
+    font-size:.78rem !important;
+    font-weight:750 !important;
+    text-align:left !important;
+    white-space:nowrap !important;
+  }
+
+  .v2-nav button.active{
+    background:#263150 !important;
+    background-image:none !important;
+    color:#f0f4ff !important;
+
+    border:1px solid #435781 !important;
+    box-shadow:none !important;
+  }
+
+  .v2-nav button:hover{
+    background:#1d2530 !important;
+    color:#e5ebf3 !important;
+  }
+
+  .v2-nav .nav-icon{
+    width:20px !important;
+    min-width:20px !important;
+    text-align:center !important;
+    font-size:1rem !important;
+  }
+
+  .v2-nav .nav-label{
+    display:inline !important;
+  }
+
+  /* =====================================================
+     LOWER ORDER CARD
+     ===================================================== */
+  .order-section .mobile-person-field{
+    display:flex !important;
+    flex-direction:column !important;
+  }
+
+  .order-section .form-group{
+    display:flex !important;
+    flex-direction:column !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    flex:none !important;
+    gap:4px !important;
+    margin:0 !important;
+  }
+
+  .order-section .form-group label{
+    display:block !important;
+
+    margin:0 0 1px 1px !important;
+    padding:0 !important;
+
+    color:#8f9aaa !important;
+
+    font-size:.66rem !important;
+    font-weight:750 !important;
+    line-height:1.2 !important;
+  }
+
+  /* Person + date exactly same width */
+  .order-section select,
+  .order-section input,
+  .order-section input[type="date"]{
+    display:block !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    height:42px !important;
+    min-height:42px !important;
+    max-height:42px !important;
+
+    box-sizing:border-box !important;
+
+    margin:0 !important;
+    padding:0 12px !important;
+
+    border:1px solid #34445a !important;
+    border-radius:13px !important;
+
+    background:#1b222c !important;
+    background-image:none !important;
+
+    color:#e6ebf3 !important;
+
+    font-size:.76rem !important;
+    font-weight:750 !important;
+
+    box-shadow:none !important;
+  }
+
+  .order-section input[type="date"]{
+    text-align:center !important;
+  }
+
+  /* Selected count = another same-size dark input row */
+  .order-section .selected-summary{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    height:42px !important;
+    min-height:42px !important;
+    max-height:42px !important;
+
+    box-sizing:border-box !important;
+
+    margin:0 !important;
+    padding:0 12px !important;
+
+    overflow:hidden !important;
+
+    border:1px solid #34445a !important;
+    border-radius:13px !important;
+
+    background:#171e27 !important;
+    background-image:none !important;
+
+    color:#e0e6ee !important;
+
+    font-size:.74rem !important;
+    font-weight:650 !important;
+    text-align:left !important;
+
+    box-shadow:none !important;
+  }
+
+  .order-section .selected-summary-head{
+    margin:0 !important;
+  }
+
+  /* Hide chips in compact sidebar; count remains concise.
+     Selecting/removing dishes is still available in main menu cards. */
+  .order-section .selected-dish-chips{
+    display:none !important;
+  }
+
+  /* Submit button matches active navigation family */
+  .order-section #submitOrderBtn{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    height:44px !important;
+    min-height:44px !important;
+
+    box-sizing:border-box !important;
+
+    margin:0 !important;
+    padding:0 12px !important;
+
+    border:1px solid #435781 !important;
+    border-radius:13px !important;
+
+    background:#3b518b !important;
+    background-image:none !important;
+
+    color:#f2f5ff !important;
+
+    font-size:.76rem !important;
+    font-weight:850 !important;
+
+    box-shadow:0 5px 13px rgba(40,57,97,.24) !important;
+  }
+
+  /* Any extra family profile continues under both cards */
+  .sidebar-family-profile-card{
+    grid-column:1 !important;
+    grid-row:4 !important;
+    width:210px !important;
+    min-width:210px !important;
+    max-width:210px !important;
+    box-sizing:border-box !important;
+  }
+
+  /* Main page still stays on the right */
+  .header{
+    grid-column:2 !important;
+    grid-row:1 !important;
+  }
+
+  .v2-panel,
+  #recordPagePanel.active,
+  #nutritionPanel.active,
+  #purchaseFinancePanel.active{
+    grid-column:2 !important;
+    grid-row:2 / span 4 !important;
+    align-self:start !important;
+  }
+
+  body:has(#dashboardPanel.active) #dashboardPanel.active{
+    grid-column:2 / -1 !important;
+  }
+}
+
+
+
+/* =========================================================
+   v5.2.0 — PASTED HTML state fix
+   Desktop order controls stay identical on all pages
+   ========================================================= */
+@media(min-width:1024px){
+
+  .order-section,
+  .order-section[style],
+  .order-section.order-section-hidden{
+    display:flex !important;
+
+    grid-column:1 !important;
+    grid-row:3 !important;
+
+    width:210px !important;
+    min-width:210px !important;
+    max-width:210px !important;
+
+    margin:0 !important;
+    padding:10px !important;
+
+    position:relative !important;
+    top:auto !important;
+    right:auto !important;
+    bottom:auto !important;
+    left:auto !important;
+
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:8px !important;
+
+    box-sizing:border-box !important;
+
+    background:#141a21 !important;
+    background-image:none !important;
+
+    border:1px solid #2c3642 !important;
+    border-radius:20px !important;
+
+    box-shadow:0 10px 24px rgba(0,0,0,.16) !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+
+  .order-section .mobile-person-field,
+  .order-section .form-group{
+    display:flex !important;
+    flex-direction:column !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    flex:none !important;
+  }
+
+  .order-section select,
+  .order-section input,
+  .order-section .selected-summary,
+  .order-section #submitOrderBtn{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    box-sizing:border-box !important;
+  }
+}
+
+
+
+/* =========================================================
+   v5.2.1 — Global date box matches Today's Home
+   📅 Gregorian  Lunar  🗓️ Weekday  🕒 Time  🌤️ Weather
+   ========================================================= */
+.header .date-box.date-box-home-style{
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:nowrap !important;
+  gap:9px !important;
+  width:auto !important;
+  max-width:100% !important;
+  padding:8px 10px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#eef2f6 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+
+.header .date-box.date-box-home-style #currentDateDisplay{
+  display:flex !important;
+  align-items:center !important;
+  gap:9px !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:inherit !important;
+  font-size:.78rem !important;
+  line-height:1.25 !important;
+  white-space:nowrap !important;
+}
+
+.global-date-gregorian{
+  color:#f0f3f7 !important;
+  font-weight:850 !important;
+}
+.global-date-lunar{
+  color:#c4ccd6 !important;
+  font-weight:700 !important;
+}
+.global-date-weekday,
+.global-date-time{
+  color:#aeb7c3 !important;
+  font-weight:650 !important;
+}
+.global-date-weather{
+  color:#d9c38f !important;
+  font-weight:650 !important;
+}
+.global-date-weather.loading{
+  color:#788493 !important;
+}
+
+@media(max-width:600px){
+  .header .date-box.date-box-home-style{
+    gap:6px !important;
+    padding:7px 4px !important;
+  }
+  .header .date-box.date-box-home-style #currentDateDisplay{
+    gap:6px !important;
+    font-size:.63rem !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -5474,7 +5930,10 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   </aside>
   <div class="header">
     <button type="button" class="dashboard-home-mini" id="dashboardHomeMiniBtn" aria-label="今天首页">🏠</button>
-    <div class="date-box">📅 <span id="currentDateDisplay"></span> <span id="currentWeekdayDisplay"></span></div>
+    <div class="date-box date-box-home-style" id="globalDateBox">
+      <span id="currentDateDisplay"></span>
+      <span id="currentWeekdayDisplay" hidden></span>
+    </div>
     <div class="inventory-box">
       <button class="inventory-launch" id="openInventoryBtn">💈 库存食材<span class="inventory-count" id="inventoryCount">0</span></button>
     </div>
@@ -6136,7 +6595,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
     <input type="hidden" id="editRecipeDishName">
     <div class="form-group" style="margin-bottom:10px;">
       <label>做法</label>
-      <textarea id="editRecipeMethod" rows="4" placeholder="输入详细做法"></textarea>
+      <textarea id="editRecipeMethod" rows="2" placeholder="输入详细做法"></textarea>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;">
       <b style="color:#2d6a4f;">🥕 食材及用量（整道菜 / 2人份）</b>
@@ -6976,7 +7435,7 @@ function renderInventoryGrid(){
         <div class="inventory-card-actions">
           <button class="inventory-mini-btn" data-use="${idx}">－使用</button>
           <button class="inventory-mini-btn" data-history="${idx}">记录</button>
-          <button class="inventory-mini-btn inventory-delete-btn" data-del="${idx}">删除</button>
+          <button class="inventory-mini-btn inventory-delete-btn" data-del="${idx}">-</button>
         </div>
       </div>`;}).join('');
       grid.querySelectorAll('[data-emoji-edit]').forEach(b=>b.addEventListener('click',()=>openInventoryEmojiPicker(Number(b.dataset.emojiEdit))));
@@ -7163,7 +7622,7 @@ function renderInventoryGrid(){
       const sortedMembers=[...familyMembers].sort((a,b)=>smartNameSort(a.name,b.name));
       box.innerHTML=sortedMembers.map(m=>`<div class="v2-stat">
         <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start;">
-          <b>${escapeHtml(m.name)}</b><button class="member-delete" data-member-delete="${escapeHtml(m.id)}">删除</button>
+          <b>${escapeHtml(m.name)}</b><button class="member-delete" data-member-delete="${escapeHtml(m.id)}">x</button>
         </div>
         <div class="v2-small">${escapeHtml(m.sex||'')} · ${m.age}岁 · ${m.height}cm · ${m.weight}kg</div>
         <div>🔥 BMR：<strong>${Math.round(m.bmr)} kcal/天</strong></div>
@@ -7315,7 +7774,7 @@ function renderInventoryGrid(){
     }
 
     function confirmedMenusForDate(date){return finalDecisions.filter(x=>x.selected&&x.date===date&&x.meal);}
-    function renderConfirmedMenus(){const box=document.getElementById('confirmedMenuList');if(!box)return;const date=document.getElementById('nutritionMealDate')?.value||formatDate(new Date());const label=document.getElementById('confirmedMenuDateLabel');if(label)label.textContent=date;const items=confirmedMenusForDate(date);if(!items.length){box.innerHTML='<div class="v2-small">这一天还没有确定菜单。</div>';return;}box.innerHTML=['早餐','午餐','晚餐','加餐'].map(meal=>{const rows=items.filter(x=>x.meal===meal);if(!rows.length)return '';const mealIcon=meal==='早餐'?'🌅':meal==='午餐'?'☀️':meal==='晚餐'?'🌙':'🍵';return `<div class="confirmed-meal-group"><b>${mealIcon} ${meal}</b>${rows.map(x=>`<div class="confirmed-menu-row"><div class="menu-meta"><strong>${escapeHtml(x.name)}</strong><div class="v2-small">原点餐人：${escapeHtml(x.person||'')}</div></div><button class="delete-menu-btn" data-delete-menu="${escapeHtml(x.id)}">删除</button></div>`).join('')}</div>`;}).join('');box.querySelectorAll('[data-delete-menu]').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('从已确定菜单中删除这道菜？原点餐记录会保留。'))return;btn.disabled=true;try{const data=await apiRequest('deleteConfirmedMenu',{id:btn.dataset.deleteMenu},'getOrdersState');applyOrdersState(data);renderFinalDecisions();renderShoppingList();renderConfirmedMenus();renderDailyNutrition();}catch(err){alert('删除菜单失败：'+err.message);btn.disabled=false;}}));}
+    function renderConfirmedMenus(){const box=document.getElementById('confirmedMenuList');if(!box)return;const date=document.getElementById('nutritionMealDate')?.value||formatDate(new Date());const label=document.getElementById('confirmedMenuDateLabel');if(label)label.textContent=date;const items=confirmedMenusForDate(date);if(!items.length){box.innerHTML='<div class="v2-small">这一天还没有确定菜单。</div>';return;}box.innerHTML=['早餐','午餐','晚餐','加餐'].map(meal=>{const rows=items.filter(x=>x.meal===meal);if(!rows.length)return '';const mealIcon=meal==='早餐'?'🌅':meal==='午餐'?'☀️':meal==='晚餐'?'🌙':'🍵';return `<div class="confirmed-meal-group"><b>${mealIcon} ${meal}</b>${rows.map(x=>`<div class="confirmed-menu-row"><div class="menu-meta"><strong>${escapeHtml(x.name)}</strong><div class="v2-small">原点餐人：${escapeHtml(x.person||'')}</div></div><button class="delete-menu-btn" data-delete-menu="${escapeHtml(x.id)}">x</button></div>`).join('')}</div>`;}).join('');box.querySelectorAll('[data-delete-menu]').forEach(btn=>btn.addEventListener('click',async()=>{if(!confirm('从已确定菜单中删除这道菜？原点餐记录会保留。'))return;btn.disabled=true;try{const data=await apiRequest('deleteConfirmedMenu',{id:btn.dataset.deleteMenu},'getOrdersState');applyOrdersState(data);renderFinalDecisions();renderShoppingList();renderConfirmedMenus();renderDailyNutrition();}catch(err){alert('删除菜单失败：'+err.message);btn.disabled=false;}}));}
     function renderDailyNutrition(){
       const box=document.getElementById('dailyNutrition');
       if(!box)return;
@@ -7698,7 +8157,7 @@ function renderInventoryGrid(){
       const sortedStores=[...stores].sort((a,b)=>smartNameSort(a.source,b.source)||smartNameSort(a.branch,b.branch));
       box.innerHTML = `<table class="v2-table"><thead><tr><th>类型</th><th>渠道</th><th>分店/店铺</th><th>地点</th><th></th></tr></thead>
       <tbody>${sortedStores.map(s=>`<tr><td>${escapeHtml(s.sourceType)}</td><td><b>${escapeHtml(s.source)}</b></td><td>${escapeHtml(s.branch||'')}</td><td>${escapeHtml(s.location||'')}</td>
-      <td><button class="btn btn-outline" style="padding:4px 8px;font-size:.7rem;" onclick="deleteStoreUI('${escapeHtml(s.id)}')">删除</button></td></tr>`).join('')}</tbody></table>`;
+      <td><button class="btn btn-outline" style="padding:4px 8px;font-size:.7rem;" onclick="deleteStoreUI('${escapeHtml(s.id)}')">x</button></td></tr>`).join('')}</tbody></table>`;
     }
 
     async function deleteStoreUI(id){
@@ -7763,8 +8222,25 @@ function renderInventoryGrid(){
       const orderSection=document.querySelector('.order-section');
       const sidebarPerson=document.getElementById('sidebarPersonCard');
       const isMenu=panelId==='menuPanel';
-      if(orderSection) orderSection.style.display = isMenu ? '' : 'none';
-      if(sidebarPerson) sidebarPerson.style.display = isMenu ? '' : 'none';
+      const isDesktop=window.matchMedia('(min-width:1024px)').matches;
+
+      if(orderSection){
+        if(isDesktop){
+          // Desktop: keep ordering controls visible on every page.
+          // Do not leave an inline display:none state behind.
+          orderSection.style.removeProperty('display');
+          orderSection.classList.remove('order-section-hidden');
+        }else{
+          // Mobile: ordering controls stay menu-only.
+          orderSection.style.display=isMenu?'':'none';
+          orderSection.classList.toggle('order-section-hidden',!isMenu);
+        }
+      }
+
+      // Legacy separate person card is not needed on desktop.
+      if(sidebarPerson){
+        sidebarPerson.style.display='none';
+      }
     }
 
     function openQuickSourceModal(){
@@ -8408,6 +8884,8 @@ function renderInventoryGrid(){
     }
 
     function renderDashboardDateMeta(weatherText){
+      if(typeof renderGlobalDateBox==='function')renderGlobalDateBox(weatherText);
+
       const el=document.getElementById('dashboardTodayDate');
       if(!el)return;
 
@@ -8432,6 +8910,30 @@ function renderInventoryGrid(){
             <span class="dashboard-weather ${weather==='天气 --'?'loading':''}">🌤️ ${escapeHtml(weather)}</span>
           </div>
         </div>`;
+    }
+
+
+    function renderGlobalDateBox(weatherText){
+      const el=document.getElementById('currentDateDisplay');
+      if(!el)return;
+
+      const now=new Date();
+      const y=now.getFullYear();
+      const m=now.getMonth()+1;
+      const d=now.getDate();
+      const lunar=typeof chineseLunarMonthDay==='function' ? chineseLunarMonthDay(now) : '';
+      const weekday=now.toLocaleDateString('zh-CN',{weekday:'long'});
+      const clock=typeof dashboardClockText==='function'
+        ? dashboardClockText(now)
+        : now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
+      const weather=weatherText || dashboardWeatherCache.text || '天气 --';
+
+      el.innerHTML=`
+        <span class="global-date-gregorian">📅 ${y}年${m}月${d}日</span>
+        <span class="global-date-lunar">${escapeHtml(lunar)}</span>
+        <span class="global-date-weekday">🗓️ ${escapeHtml(weekday)}</span>
+        <span class="global-date-time">🕒 ${escapeHtml(clock)}</span>
+        <span class="global-date-weather ${weather==='天气 --'?'loading':''}">🌤️ ${escapeHtml(weather)}</span>`;
     }
 
     async function updateDashboardWeather(){
@@ -8897,8 +9399,9 @@ function renderInventoryGrid(){
 
     const today = new Date();
     const todayStr = formatDate(today);
-    document.getElementById('currentDateDisplay').innerText = todayStr;
-    document.getElementById('currentWeekdayDisplay').innerText = getWeekday(today);
+    if(typeof renderGlobalDateBox==='function'){
+      renderGlobalDateBox();
+    }
     document.getElementById('orderDate').value = todayStr;
     document.getElementById('orderDate').min = todayStr;
     document.getElementById('orderDate').max = formatDate(new Date(today.getTime() + 12*86400000));
@@ -10105,6 +10608,16 @@ function enhanceHomeInventoryReminderLayout(){
 document.addEventListener('DOMContentLoaded',()=>{
   setTimeout(enhanceHomeInventoryReminderLayout,250);
   setTimeout(enhanceHomeInventoryReminderLayout,1200);
+});
+
+
+
+/* v5.2.0 — refresh sidebar visibility after viewport breakpoint changes */
+window.addEventListener('resize',()=>{
+  const active=document.querySelector('.v2-panel.active');
+  if(active && typeof setOrderControlsForPanel==='function'){
+    setOrderControlsForPanel(active.id);
+  }
 });
 
 </script>
