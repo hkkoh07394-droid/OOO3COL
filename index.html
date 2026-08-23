@@ -6495,6 +6495,76 @@ body.quick-store-modal-open #quickBranchModal *{
   }
 }
 
+
+
+/* External dining v5.2.6 — 日期/用餐人优先，添加与菜式紧贴搜索栏上方 */
+.external-food-tools{
+  margin-top:12px;
+  padding-top:10px;
+  border-top:1px solid #2d3743;
+}
+.external-food-tools .external-top-actions{
+  margin-top:0 !important;
+  margin-bottom:8px !important;
+}
+.external-food-tools .external-cuisine-row{
+  margin-bottom:8px !important;
+}
+#externalDiningModal .external-search-row{
+  margin-top:0 !important;
+}
+
+
+
+/* v5.3.1 — 菜式筛选 + 添加外食同一排 */
+#externalDiningModal .external-cuisine-toolbar{
+  display:flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  width:100% !important;
+}
+
+#externalDiningModal .external-cuisine-toolbar .external-cuisine-row{
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+  gap:7px !important;
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+
+#externalDiningModal .external-add-food-inline{
+  flex:0 0 auto !important;
+  margin:0 0 0 auto !important;
+  white-space:nowrap !important;
+}
+
+/* 手机也保持在菜式筛选这一组最右侧；
+   空间不足时整组自然换行，不产生横向滚动。 */
+@media(max-width:700px){
+  #externalDiningModal .external-cuisine-toolbar{
+    align-items:flex-start !important;
+    flex-wrap:wrap !important;
+  }
+
+  #externalDiningModal .external-cuisine-toolbar .external-cuisine-row{
+    flex:1 1 240px !important;
+  }
+
+  #externalDiningModal .external-add-food-inline{
+    margin-left:auto !important;
+  }
+}
+
+
+
+/* v5.3.2 — 外食菜式筛选整排 padding 8px */
+#externalDiningModal .external-cuisine-toolbar{
+  padding:8px !important;
+  box-sizing:border-box !important;
+}
+
 </style>
 </head>
 <body>
@@ -7250,7 +7320,7 @@ body.quick-store-modal-open #quickBranchModal *{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxRD4eH-8Fm1svLvaxUgdLJPn9CTw7sae-UQ9W17WBcCWG9okO6pj6Phr5-iKPy-AQ/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwojf8S9rv78WNKatxN3CymQwTVR9PqvArSpuwBTT2Qqex4EJVXSNr5sARy0vNgykM/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
@@ -7273,7 +7343,7 @@ body.quick-store-modal-open #quickBranchModal *{
   async function apiRequest(action, payload = {}, refreshAction = null) {
     if (!API_URL || API_URL.includes('PASTE_YOUR_')) throw new Error('请先在 index.html 设置 API_URL');
 
-    if (['getAll','getInventory','getStockState','getFamilyMembers','getPurchases','getStores','getOrdersState','getMealSettings','getDishRecipes'].includes(action)) {
+    if (['getAll','getInventory','getStockState','getFamilyMembers','getPurchases','getStores','getOrdersState','getMealSettings','getDishRecipes','getExternalFoods'].includes(action)) {
       return apiGet({ action });
     }
 
@@ -11142,12 +11212,6 @@ function renderMenu() {
           </div>
         </div>
 
-        <div class="external-top-actions">
-          <button type="button" class="external-add-food-btn" id="openAddExternalFoodBtn">＋ 添加外食菜品</button>
-        </div>
-
-        <div class="external-cuisine-row" id="externalCuisineRow"></div>
-
         <div class="external-date-diners">
           <div class="v2-field">
             <label>用餐日期</label>
@@ -11168,7 +11232,14 @@ function renderMenu() {
           </div>
         </div>
 
-        <div class="external-search-row" style="margin-top:8px;">
+        <div class="external-food-tools">
+          <div class="external-cuisine-toolbar">
+            <div class="external-cuisine-row" id="externalCuisineRow"></div>
+            <button type="button" class="external-add-food-btn external-add-food-inline" id="openAddExternalFoodBtn">＋ 添加外食菜品</button>
+          </div>
+        </div>
+
+        <div class="external-search-row">
           <input id="externalFoodSearch" placeholder="搜索：Nasi Lemak / Pho / 火锅牛肉…">
         </div>
 
@@ -11255,7 +11326,12 @@ function renderMenu() {
     const openDining=()=>{
       modal.classList.add('open');
       const extDate=modal.querySelector('#externalMealDate');
-      if(extDate)extDate.value=document.getElementById('nutritionMealDate')?.value||formatDate(new Date());
+      if (extDate) {
+        const nutritionDateInput = document.getElementById('nutritionMealDate');
+        extDate.value = (nutritionDateInput && nutritionDateInput.value)
+          ? nutritionDateInput.value
+          : formatDate(new Date());
+      }
       renderExternalDiners();
       rebuildCuisineButtons();
       renderResults(true);
@@ -11273,10 +11349,23 @@ function renderMenu() {
     customModal.querySelector('#cancelAddExternalFoodBtn').addEventListener('click',closeCustom);
     customModal.addEventListener('click',e=>{if(e.target===customModal)closeCustom();});
 
-    const extDate=modal.querySelector('#externalMealDate');
-    extDate?.addEventListener('change',renderExternalDiners);
-    modal.querySelector('#externalMealType')?.addEventListener('change',renderExternalDiners);
-    modal.querySelector('#externalFoodSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim();renderResults(true);});
+    const extDate = modal.querySelector('#externalMealDate');
+    if (extDate) {
+      extDate.addEventListener('change', renderExternalDiners);
+    }
+
+    const extMealType = modal.querySelector('#externalMealType');
+    if (extMealType) {
+      extMealType.addEventListener('change', renderExternalDiners);
+    }
+
+    const extFoodSearch = modal.querySelector('#externalFoodSearch');
+    if (extFoodSearch) {
+      extFoodSearch.addEventListener('input', function(e) {
+        searchTerm = e.target.value.trim();
+        renderResults(true);
+      });
+    }
     modal.querySelector('#externalServings').addEventListener('change',renderSelectedFood);
     modal.querySelector('#saveExternalMealBtn').addEventListener('click',recordExternalMeal);
 
