@@ -5203,9 +5203,9 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
 /* 做法固定为约两行高度；内容多时内部滚动 */
 #editRecipeMethod{
   width:250% !important;
-  height:20px !important;
-  min-height:20px !important;
-  max-height:20px !important;
+  height:80px !important;
+  min-height:80px !important;
+  max-height:80px !important;
   resize:none !important;
   overflow-y:auto !important;
   box-sizing:border-box !important;
@@ -5215,7 +5215,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
 /* 营养资料 grid：彻底约束每格宽度，避免 input 互相覆盖 */
 #editRecipeModal .edit-recipe-nutrition-grid{
   display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
   gap:9px 10px !important;
   width:100% !important;
   min-width:0 !important;
@@ -5340,16 +5340,16 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
 /* v5.1.1 — 做法与「食材及用量」填写框同高度 */
 #editRecipeMethod{
   height:auto !important;
-  min-height:80px !important;
-  max-height:80px !important;
+  min-height:126px !important;
+  max-height:126px !important;
   resize:none !important;
   overflow-y:auto !important;
 }
 @media(max-width:700px){
   #editRecipeMethod{
     height:auto !important;
-    min-height:80px !important;
-    max-height:80px !important;
+    min-height:126px !important;
+    max-height:126px !important;
   }
 }
 
@@ -6420,6 +6420,81 @@ body.quick-store-modal-open #quickBranchModal *{
   }
 }
 
+
+
+/* v5.3.0 — 编辑菜谱弹窗缩小并限制在 100% viewport 内 */
+#editRecipeModal{
+  padding:18px !important;
+  box-sizing:border-box !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+#editRecipeModal .modal-card.recipe-editor-card{
+  width:min(680px,calc(100vw - 36px)) !important;
+  max-width:680px !important;
+  max-height:calc(100vh - 36px) !important;
+  max-height:calc(100dvh - 36px) !important;
+  padding:18px 20px !important;
+  margin:0 auto !important;
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  box-sizing:border-box !important;
+  overscroll-behavior:contain;
+}
+#editRecipeModal .emoji-big{
+  font-size:1.45rem !important;
+  margin-bottom:2px !important;
+}
+#editRecipeModal h3{
+  margin:2px 0 10px !important;
+  font-size:1.15rem !important;
+}
+#editRecipeMethod{
+  width:200% !important;
+  height:78px !important;
+  min-height:78px !important;
+  max-height:78px !important;
+}
+#editRecipeIngredients{
+  max-height:220px !important;
+  overflow-y:auto !important;
+  padding-right:3px !important;
+}
+#editRecipeModal .edit-recipe-nutrition-section{
+  margin-top:10px !important;
+  padding-top:10px !important;
+}
+#editRecipeModal .edit-recipe-nutrition-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:7px 8px !important;
+}
+#editRecipeModal .edit-recipe-nutrition-grid input{
+  height:34px !important;
+}
+#editRecipeModal .modal-actions{
+  margin-top:12px !important;
+}
+
+@media(max-width:700px){
+  #editRecipeModal{
+    padding:10px !important;
+    align-items:center !important;
+  }
+  #editRecipeModal .modal-card.recipe-editor-card{
+    width:calc(100vw - 20px) !important;
+    max-width:none !important;
+    max-height:calc(100dvh - 20px) !important;
+    padding:14px !important;
+  }
+  #editRecipeIngredients{
+    max-height:190px !important;
+  }
+  #editRecipeModal .edit-recipe-nutrition-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7106,7 +7181,7 @@ body.quick-store-modal-open #quickBranchModal *{
     <input type="hidden" id="editRecipeDishName">
     <div class="form-group" style="margin-bottom:10px;">
       <label>做法</label>
-      <textarea id="editRecipeMethod" rows="2" placeholder="输入详细做法"></textarea>
+      <textarea id="editRecipeMethod" rows="4" placeholder="输入详细做法"></textarea>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;">
       <b style="color:#2d6a4f;">🥕 食材及用量（整道菜 / 2人份）</b>
@@ -7175,7 +7250,7 @@ body.quick-store-modal-open #quickBranchModal *{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxYMhO_ePoELXkICQgSu0NUeEMV0woUTpdQwgABl3ws--tkDwu7b7oZwymgT-1fz1M/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxRD4eH-8Fm1svLvaxUgdLJPn9CTw7sae-UQ9W17WBcCWG9okO6pj6Phr5-iKPy-AQ/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
