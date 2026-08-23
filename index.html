@@ -5917,6 +5917,19 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   }
 }
 
+
+
+/* v5.2.2 — button-based 点单记录，不使用三栏 */
+.menu-record-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:0 0 9px}
+.menu-record-btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 12px;border:1px solid #40547f;border-radius:12px;background:#25304f;color:#eef3ff;font-weight:800;font-size:.72rem;cursor:pointer}
+.menu-record-btn:hover{background:#2d3a5d}
+.menu-record-count{min-width:21px;height:21px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:#151d29;border:1px solid #4a5e86;color:#dce6ff;font-size:.62rem}
+.record-page-head{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:10px!important}
+.record-back-btn{flex:0 0 auto;min-height:34px;padding:0 10px;border:1px solid #354352;border-radius:10px;background:#1a222c;color:#bfc9d6;font-size:.66rem;font-weight:750;cursor:pointer}
+.record-back-btn:hover{background:#222c37;color:#eef2f6}
+#recordPagePanel.active{width:100%!important;max-width:none!important}
+@media(max-width:600px){.menu-record-toolbar{justify-content:stretch}.menu-record-btn{width:100%;justify-content:center}}
+
 </style>
 </head>
 <body>
@@ -6093,6 +6106,13 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   </div>
 
   <div id="menuPanel" class="v2-panel">
+    <div class="menu-record-toolbar">
+      <button type="button" id="menuOpenRecordBtn" class="menu-record-btn">
+        📋 查看 / 确定点单
+        <span id="menuPendingOrderCount" class="menu-record-count">0</span>
+      </button>
+    </div>
+
     <div class="category-nav" id="categoryNav">
       <button class="cat-btn active" data-cat="全部">🥗 全部</button>
       <button class="cat-btn" data-cat="主食">🍚 主食</button>
@@ -6375,6 +6395,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
         <h3 style="margin:0;">📋 点单记录</h3>
         <div class="v2-small">查询历史点单、确认最终菜单及查看购买清单。</div>
       </div>
+      <button type="button" id="recordBackToMenuBtn" class="record-back-btn">← 返回菜单</button>
     </div>
     
 
@@ -7435,7 +7456,7 @@ function renderInventoryGrid(){
         <div class="inventory-card-actions">
           <button class="inventory-mini-btn" data-use="${idx}">－使用</button>
           <button class="inventory-mini-btn" data-history="${idx}">记录</button>
-          <button class="inventory-mini-btn inventory-delete-btn" data-del="${idx}">-</button>
+          <button class="inventory-mini-btn inventory-delete-btn" data-del="${idx}">x</button>
         </div>
       </div>`;}).join('');
       grid.querySelectorAll('[data-emoji-edit]').forEach(b=>b.addEventListener('click',()=>openInventoryEmojiPicker(Number(b.dataset.emojiEdit))));
@@ -9206,6 +9227,37 @@ function renderInventoryGrid(){
     }
 
 
+
+    function updateMenuRecordButton(){
+      const badge=document.getElementById('menuPendingOrderCount');
+      if(!badge)return;
+      const pending=(finalDecisions||[]).filter(x=>!x.selected).length;
+      badge.textContent=String(pending);
+      badge.style.display=pending>0?'inline-flex':'none';
+    }
+
+    function openRecordFromMenu(){
+      if(typeof smartOpenPanel==='function'){
+        smartOpenPanel('recordPagePanel');
+      }else{
+        document.querySelectorAll('.v2-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById('recordPagePanel')?.classList.add('active');
+        if(typeof renderFinalDecisions==='function')renderFinalDecisions();
+        if(typeof renderShoppingList==='function')renderShoppingList();
+      }
+      window.scrollTo({top:0,behavior:'auto'});
+    }
+
+    function backToMenuFromRecord(){
+      if(typeof smartOpenPanel==='function'){
+        smartOpenPanel('menuPanel');
+      }else{
+        document.querySelectorAll('.v2-panel').forEach(p=>p.classList.remove('active'));
+        document.getElementById('menuPanel')?.classList.add('active');
+      }
+      window.scrollTo({top:0,behavior:'auto'});
+    }
+
     function initV2UI(){
       if (v2UiInitialized) return;
       v2UiInitialized = true;
@@ -9757,6 +9809,9 @@ function renderMenu() {
     });
 
     let pendingOrder = null;
+    document.getElementById('menuOpenRecordBtn')?.addEventListener('click',openRecordFromMenu);
+    document.getElementById('recordBackToMenuBtn')?.addEventListener('click',backToMenuFromRecord);
+
     document.getElementById('submitOrderBtn').addEventListener('click', () => {
       if(selectedDishes.size===0){ alert('请至少选择一道菜品'); return; }
       const person = personSelect.value;
@@ -9795,6 +9850,7 @@ function renderMenu() {
         pendingOrder = null;
         renderFinalDecisions();
         renderShoppingList();
+        updateMenuRecordButton();
         alert('点餐提交成功！请在“最终决定”中勾选要做的菜');
       } catch (e) {
         alert('❌ 点餐保存失败：' + e.message);
@@ -9879,6 +9935,7 @@ function renderMenu() {
       }
       const sorted=[...pending].sort((a,b)=>String(b.date).localeCompare(String(a.date))||smartNameSort(a.name,b.name));
       container.innerHTML=sorted.map(item=>{const confirmed=!!item.selected;return `<div class="final-decision-item ${confirmed?'confirmed':''}"><input type="checkbox" data-id="${escapeHtml(item.id||'')}" ${confirmed||stagedFinalIds.has(item.id)?'checked':''} ${confirmed?'disabled':''}><span>${escapeHtml(item.name)} <span style="font-size:.7rem;color:#6a8f75;">(👤 ${escapeHtml(item.person)} | 📅 ${escapeHtml(item.date)})</span> ${confirmed?`<span class="meal-badge">${escapeHtml(item.meal||'已确认')}</span>`:''}</span></div>`;}).join('');
+      updateMenuRecordButton();
       container.querySelectorAll('input[type="checkbox"]:not(:disabled)').forEach(cb=>cb.addEventListener('change',e=>{const id=e.target.dataset.id;if(e.target.checked)stagedFinalIds.add(id);else stagedFinalIds.delete(id);}));
     }
 
