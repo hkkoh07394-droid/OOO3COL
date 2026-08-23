@@ -6089,6 +6089,337 @@ body.quick-store-modal-open #quickBranchModal *{
   }
 }
 
+
+
+/* =========================================================
+   v5.2.6 — 手机首页 Hero 操作键移到日期下方
+   ========================================================= */
+@media(max-width:700px){
+
+  .today-dashboard-hero{
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:12px !important;
+    padding:15px !important;
+  }
+
+  .today-dashboard-hero > div:first-child{
+    width:100% !important;
+    min-width:0 !important;
+  }
+
+  .today-dashboard-hero #dashboardTodayDate{
+    margin-top:8px !important;
+    width:100% !important;
+    max-width:100% !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scrollbar-width:none !important;
+  }
+
+  .today-dashboard-hero #dashboardTodayDate::-webkit-scrollbar{
+    display:none !important;
+  }
+
+  /* i / 点餐 / 营养 / 采购：全部排在日期下面 */
+  .dashboard-hero-actions{
+    width:100% !important;
+    display:grid !important;
+    grid-template-columns:42px repeat(3,minmax(0,1fr)) !important;
+    gap:7px !important;
+    align-items:stretch !important;
+  }
+
+  .dashboard-hero-actions .dashboard-info-btn,
+  .dashboard-hero-actions .dashboard-action-btn{
+    position:static !important;
+    inset:auto !important;
+    margin:0 !important;
+    min-width:0 !important;
+    width:100% !important;
+    height:42px !important;
+    min-height:42px !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    padding:0 6px !important;
+    box-sizing:border-box !important;
+
+    border:1px solid #34404d !important;
+    border-radius:12px !important;
+
+    background:#1c232d !important;
+    color:#c8d1dc !important;
+
+    font-size:.68rem !important;
+    font-weight:800 !important;
+    line-height:1 !important;
+    white-space:nowrap !important;
+
+    box-shadow:none !important;
+  }
+
+  .dashboard-hero-actions .dashboard-info-btn{
+    border-radius:50% !important;
+    width:42px !important;
+    min-width:42px !important;
+    padding:0 !important;
+    font-size:.95rem !important;
+    font-style:italic !important;
+  }
+
+  .dashboard-hero-actions .dashboard-action-btn:active,
+  .dashboard-hero-actions .dashboard-info-btn:active{
+    background:#26313e !important;
+  }
+}
+
+@media(max-width:360px){
+  .dashboard-hero-actions{
+    grid-template-columns:38px repeat(3,minmax(0,1fr)) !important;
+    gap:5px !important;
+  }
+
+  .dashboard-hero-actions .dashboard-info-btn,
+  .dashboard-hero-actions .dashboard-action-btn{
+    height:40px !important;
+    min-height:40px !important;
+    font-size:.63rem !important;
+  }
+
+  .dashboard-hero-actions .dashboard-info-btn{
+    width:38px !important;
+    min-width:38px !important;
+  }
+}
+
+
+
+/* =========================================================
+   v5.2.7 — 手机版顶部日期固定两排
+   第一排：日期 + 农历
+   第二排：星期 + 时间 + 天气
+   ========================================================= */
+@media(max-width:700px){
+
+  /* 所有页面顶部 global date-box */
+  .header .date-box.date-box-home-style{
+    width:100% !important;
+    max-width:100% !important;
+    padding:8px 6px !important;
+    overflow:visible !important;
+  }
+
+  .header .date-box.date-box-home-style #currentDateDisplay{
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    grid-template-rows:auto auto !important;
+    column-gap:7px !important;
+    row-gap:7px !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+
+    overflow:visible !important;
+    white-space:normal !important;
+  }
+
+  .header .global-date-gregorian{
+    grid-column:1 / 4 !important;
+    grid-row:1 !important;
+  }
+
+  .header .global-date-lunar{
+    grid-column:4 / 7 !important;
+    grid-row:1 !important;
+  }
+
+  .header .global-date-weekday{
+    grid-column:1 / 3 !important;
+    grid-row:2 !important;
+  }
+
+  .header .global-date-time{
+    grid-column:3 / 5 !important;
+    grid-row:2 !important;
+  }
+
+  .header .global-date-weather{
+    grid-column:5 / 7 !important;
+    grid-row:2 !important;
+  }
+
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+
+    min-width:0 !important;
+    width:100% !important;
+
+    padding:5px 8px !important;
+    box-sizing:border-box !important;
+
+    border-radius:999px !important;
+    background:#1d2531 !important;
+
+    font-size:.64rem !important;
+    line-height:1.2 !important;
+
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+
+  /* 首页 dashboard 日期也统一两排 */
+  #dashboardTodayDate{
+    overflow:visible !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-meta{
+    display:grid !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    grid-template-rows:auto auto !important;
+    column-gap:7px !important;
+    row-gap:7px !important;
+
+    width:100% !important;
+    white-space:normal !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-primary,
+  #dashboardTodayDate .dashboard-date-secondary{
+    display:contents !important;
+  }
+
+  #dashboardTodayDate .dashboard-gregorian{
+    grid-column:1 / 4 !important;
+    grid-row:1 !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-lunar{
+    grid-column:4 / 7 !important;
+    grid-row:1 !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-secondary span:nth-child(1){
+    grid-column:1 / 3 !important;
+    grid-row:2 !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-secondary span:nth-child(2){
+    grid-column:3 / 5 !important;
+    grid-row:2 !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-secondary span:nth-child(3){
+    grid-column:5 / 7 !important;
+    grid-row:2 !important;
+  }
+
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+
+    min-width:0 !important;
+    width:100% !important;
+
+    padding:5px 8px !important;
+    box-sizing:border-box !important;
+
+    border-radius:999px !important;
+    background:#1d2531 !important;
+
+    font-size:.64rem !important;
+    line-height:1.2 !important;
+
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
+  }
+}
+
+@media(max-width:360px){
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather,
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    font-size:.59rem !important;
+    padding:5px 6px !important;
+  }
+}
+
+
+/* v5.2.8 — 手机版日期资讯取消独立框 */
+@media(max-width:700px){
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather,
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    background:transparent !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    outline:none !important;
+    padding:2px 0 !important;
+  }
+  .header .date-box.date-box-home-style #currentDateDisplay,
+  #dashboardTodayDate .dashboard-date-meta{
+    column-gap:12px !important;
+    row-gap:6px !important;
+  }
+}
+
+
+/* v5.2.9 — 手机版日期两排字体放大 */
+@media(max-width:700px){
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather,
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    font-size:.78rem !important;
+    line-height:1.35 !important;
+    font-weight:700 !important;
+  }
+}
+
+@media(max-width:360px){
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather,
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    font-size:.72rem !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -6844,7 +7175,7 @@ body.quick-store-modal-open #quickBranchModal *{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbzTXL8xBrWNFRNdqKcnMkoFu5vfTyju93zO-G2qaox2gkne4aUYuMqrV4ntNVzn_A/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxYMhO_ePoELXkICQgSu0NUeEMV0woUTpdQwgABl3ws--tkDwu7b7oZwymgT-1fz1M/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
@@ -10309,7 +10640,26 @@ function renderMenu() {
 (() => {
   'use strict';
 
-  const EXTERNAL_FOODS = [{"id":"MY001","name":"Nasi Lemak","cuisine":"马来西亚","category":"主食","calories":650,"protein":20,"carbs":80,"fat":28,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY002","name":"Chicken Rice 海南鸡饭","cuisine":"马来西亚","category":"主食","calories":610,"protein":32,"carbs":72,"fat":20,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"MY003","name":"Char Kuey Teow 炒粿条","cuisine":"马来西亚","category":"主食","calories":720,"protein":24,"carbs":86,"fat":31,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"MY004","name":"Curry Mee 咖喱面","cuisine":"马来西亚","category":"主食","calories":640,"protein":22,"carbs":78,"fat":27,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY005","name":"Pan Mee 板面","cuisine":"马来西亚","category":"主食","calories":520,"protein":24,"carbs":76,"fat":13,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY006","name":"Bak Kut Teh 肉骨茶","cuisine":"马来西亚","category":"汤类","calories":430,"protein":38,"carbs":18,"fat":22,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"MY007","name":"Asam Laksa 亚参叻沙","cuisine":"马来西亚","category":"主食","calories":510,"protein":21,"carbs":73,"fat":14,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY008","name":"Wantan Mee 云吞面","cuisine":"马来西亚","category":"主食","calories":500,"protein":23,"carbs":70,"fat":14,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"MY009","name":"Yong Tau Foo 酿豆腐","cuisine":"马来西亚","category":"综合","calories":420,"protein":30,"carbs":32,"fat":19,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY010","name":"Roti Canai + Dhal","cuisine":"马来西亚","category":"主食","calories":520,"protein":12,"carbs":64,"fat":24,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY011","name":"Mee Goreng Mamak","cuisine":"马来西亚","category":"主食","calories":680,"protein":22,"carbs":88,"fat":27,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY012","name":"Nasi Kandar (1 meat + veg)","cuisine":"马来西亚","category":"主食","calories":780,"protein":32,"carbs":92,"fat":31,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY013","name":"Curry Chicken + Rice","cuisine":"马来西亚","category":"主食","calories":700,"protein":34,"carbs":82,"fat":26,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY014","name":"Fish Head Noodles 鱼头米粉","cuisine":"马来西亚","category":"汤类","calories":560,"protein":31,"carbs":63,"fat":20,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"MY015","name":"Prawn Mee 虾面","cuisine":"马来西亚","category":"汤类","calories":540,"protein":28,"carbs":69,"fat":16,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN001","name":"番茄炒蛋 + 白饭","cuisine":"中式","category":"主食","calories":520,"protein":19,"carbs":70,"fat":18,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"CN002","name":"宫保鸡丁 + 白饭","cuisine":"中式","category":"主食","calories":650,"protein":35,"carbs":75,"fat":23,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"CN003","name":"麻婆豆腐 + 白饭","cuisine":"中式","category":"主食","calories":580,"protein":24,"carbs":75,"fat":20,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"CN004","name":"叉烧饭","cuisine":"中式","category":"主食","calories":650,"protein":30,"carbs":82,"fat":22,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN005","name":"烧鸭饭","cuisine":"中式","category":"主食","calories":720,"protein":30,"carbs":78,"fat":31,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN006","name":"云吞面","cuisine":"中式","category":"主食","calories":480,"protein":22,"carbs":67,"fat":13,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN007","name":"牛肉面","cuisine":"中式","category":"主食","calories":620,"protein":32,"carbs":72,"fat":22,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN008","name":"小笼包 8个","cuisine":"中式","category":"点心","calories":500,"protein":22,"carbs":58,"fat":20,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN009","name":"蒸鱼 + 白饭","cuisine":"中式","category":"主食","calories":470,"protein":38,"carbs":58,"fat":9,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN010","name":"炒饭","cuisine":"中式","category":"主食","calories":620,"protein":18,"carbs":88,"fat":22,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN011","name":"酸辣汤","cuisine":"中式","category":"汤类","calories":180,"protein":9,"carbs":22,"fat":6,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN012","name":"粥 + 皮蛋瘦肉","cuisine":"中式","category":"主食","calories":390,"protein":18,"carbs":58,"fat":9,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"JP001","name":"Salmon Sushi Set 三文鱼寿司","cuisine":"日式","category":"主食","calories":520,"protein":28,"carbs":70,"fat":14,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"JP002","name":"Sashimi Set 刺身拼盘","cuisine":"日式","category":"蛋白质","calories":350,"protein":45,"carbs":8,"fat":15,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"JP003","name":"Shoyu Ramen 酱油拉面","cuisine":"日式","category":"主食","calories":620,"protein":28,"carbs":82,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"JP004","name":"Tonkotsu Ramen 豚骨拉面","cuisine":"日式","category":"主食","calories":780,"protein":32,"carbs":85,"fat":34,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"JP005","name":"Udon 乌冬面","cuisine":"日式","category":"主食","calories":480,"protein":18,"carbs":78,"fat":10,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"JP006","name":"Japanese Curry Rice 咖喱饭","cuisine":"日式","category":"主食","calories":720,"protein":24,"carbs":98,"fat":25,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"JP007","name":"Gyudon 牛丼","cuisine":"日式","category":"主食","calories":680,"protein":30,"carbs":88,"fat":23,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"JP008","name":"Oyakodon 亲子丼","cuisine":"日式","category":"主食","calories":620,"protein":32,"carbs":80,"fat":19,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"JP009","name":"Tempura Set 天妇罗定食","cuisine":"日式","category":"主食","calories":760,"protein":25,"carbs":90,"fat":32,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"JP010","name":"Miso Soup 味噌汤","cuisine":"日式","category":"汤类","calories":70,"protein":5,"carbs":8,"fat":2,"fiber":2,"source":"Estimated typical restaurant serving"},{"id":"KR001","name":"Bibimbap 韩式拌饭","cuisine":"韩式","category":"主食","calories":620,"protein":24,"carbs":88,"fat":19,"fiber":8,"source":"Estimated typical restaurant serving"},{"id":"KR002","name":"Kimchi Jjigae 泡菜汤 + 饭","cuisine":"韩式","category":"主食","calories":520,"protein":28,"carbs":63,"fat":17,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"KR003","name":"Sundubu Jjigae 嫩豆腐汤 + 饭","cuisine":"韩式","category":"主食","calories":560,"protein":30,"carbs":65,"fat":19,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR004","name":"Bulgogi + Rice 韩式烤牛肉饭","cuisine":"韩式","category":"主食","calories":700,"protein":38,"carbs":82,"fat":25,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR005","name":"Samgyeopsal 烤五花肉 1人份","cuisine":"韩式","category":"蛋白质","calories":760,"protein":34,"carbs":18,"fat":58,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"KR006","name":"Japchae 韩式炒冬粉","cuisine":"韩式","category":"主食","calories":470,"protein":13,"carbs":72,"fat":15,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR007","name":"Tteokbokki 辣炒年糕","cuisine":"韩式","category":"主食","calories":510,"protein":11,"carbs":92,"fat":11,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"KR008","name":"Kimbap 紫菜包饭 1卷","cuisine":"韩式","category":"主食","calories":430,"protein":14,"carbs":65,"fat":13,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR009","name":"Korean Fried Chicken 6块","cuisine":"韩式","category":"蛋白质","calories":690,"protein":38,"carbs":48,"fat":38,"fiber":2,"source":"Estimated typical restaurant serving"},{"id":"KR010","name":"Kimchi Pancake 泡菜煎饼","cuisine":"韩式","category":"小吃","calories":390,"protein":10,"carbs":50,"fat":17,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"TH001","name":"Pad Thai 泰式炒河粉","cuisine":"泰式","category":"主食","calories":650,"protein":24,"carbs":92,"fat":21,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"TH002","name":"Pad Kra Pao + Rice 打抛饭","cuisine":"泰式","category":"主食","calories":620,"protein":32,"carbs":78,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"TH003","name":"Tom Yum Goong 冬阴功","cuisine":"泰式","category":"汤类","calories":220,"protein":20,"carbs":18,"fat":8,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"TH004","name":"Tom Kha Gai 椰奶鸡汤","cuisine":"泰式","category":"汤类","calories":330,"protein":23,"carbs":15,"fat":20,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"TH005","name":"Green Curry + Rice 青咖喱饭","cuisine":"泰式","category":"主食","calories":700,"protein":29,"carbs":80,"fat":30,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH006","name":"Red Curry + Rice 红咖喱饭","cuisine":"泰式","category":"主食","calories":680,"protein":28,"carbs":79,"fat":28,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH007","name":"Thai Pineapple Fried Rice","cuisine":"泰式","category":"主食","calories":670,"protein":19,"carbs":96,"fat":23,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH008","name":"Som Tam 青木瓜沙拉","cuisine":"泰式","category":"青菜","calories":180,"protein":5,"carbs":34,"fat":4,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH009","name":"Thai Basil Beef + Rice","cuisine":"泰式","category":"主食","calories":680,"protein":35,"carbs":80,"fat":24,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"TH010","name":"Mango Sticky Rice 芒果糯米饭","cuisine":"泰式","category":"甜点","calories":520,"protein":8,"carbs":92,"fat":15,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"VN001","name":"Pho Bo 越南牛肉粉","cuisine":"越南","category":"主食","calories":510,"protein":30,"carbs":67,"fat":13,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"VN002","name":"Pho Ga 越南鸡肉粉","cuisine":"越南","category":"主食","calories":470,"protein":30,"carbs":63,"fat":10,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"VN003","name":"Banh Mi 越南法包","cuisine":"越南","category":"主食","calories":560,"protein":25,"carbs":70,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN004","name":"Bun Cha 烤肉米粉","cuisine":"越南","category":"主食","calories":620,"protein":30,"carbs":80,"fat":21,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"VN005","name":"Bun Bo Hue 顺化牛肉粉","cuisine":"越南","category":"主食","calories":590,"protein":31,"carbs":72,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN006","name":"Fresh Spring Rolls 生春卷 4卷","cuisine":"越南","category":"小吃","calories":320,"protein":18,"carbs":44,"fat":8,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN007","name":"Com Tam Broken Rice 碎米饭","cuisine":"越南","category":"主食","calories":680,"protein":32,"carbs":86,"fat":23,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN008","name":"Vietnamese Beef Salad 越式牛肉沙拉","cuisine":"越南","category":"青菜","calories":380,"protein":30,"carbs":26,"fat":18,"fiber":7,"source":"Estimated typical restaurant serving"},{"id":"HP001","name":"火锅 - 牛肉片 150g","cuisine":"火锅","category":"蛋白质","calories":330,"protein":32,"carbs":2,"fat":22,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP002","name":"火锅 - 猪肉片 150g","cuisine":"火锅","category":"蛋白质","calories":360,"protein":30,"carbs":2,"fat":25,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP003","name":"火锅 - 鸡肉 150g","cuisine":"火锅","category":"蛋白质","calories":250,"protein":33,"carbs":2,"fat":11,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP004","name":"火锅 - 虾 150g","cuisine":"火锅","category":"蛋白质","calories":150,"protein":30,"carbs":2,"fat":3,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP005","name":"火锅 - 丸类 150g","cuisine":"火锅","category":"蛋白质","calories":300,"protein":18,"carbs":28,"fat":13,"fiber":2,"source":"Estimated typical restaurant serving"},{"id":"HP006","name":"火锅 - 蔬菜拼盘 250g","cuisine":"火锅","category":"青菜","calories":120,"protein":7,"carbs":20,"fat":2,"fiber":9,"source":"Estimated typical restaurant serving"},{"id":"HP007","name":"火锅 - 乌冬/面 1份","cuisine":"火锅","category":"主食","calories":280,"protein":9,"carbs":56,"fat":2,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"HP008","name":"火锅 - 蘸料 1份","cuisine":"火锅","category":"调味","calories":150,"protein":3,"carbs":12,"fat":10,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"BBQ001","name":"烧烤 - 牛肉 150g","cuisine":"烧烤","category":"蛋白质","calories":390,"protein":34,"carbs":8,"fat":24,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ002","name":"烧烤 - 猪肉 150g","cuisine":"烧烤","category":"蛋白质","calories":420,"protein":32,"carbs":8,"fat":28,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ003","name":"烧烤 - 鸡肉 150g","cuisine":"烧烤","category":"蛋白质","calories":300,"protein":35,"carbs":10,"fat":13,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ004","name":"烧烤 - 虾/海鲜 150g","cuisine":"烧烤","category":"蛋白质","calories":190,"protein":31,"carbs":7,"fat":4,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ005","name":"烧烤 - 烤蔬菜 200g","cuisine":"烧烤","category":"青菜","calories":140,"protein":5,"carbs":20,"fat":5,"fiber":7,"source":"Estimated typical restaurant serving"},{"id":"BBQ006","name":"烧烤 - 白饭 1碗","cuisine":"烧烤","category":"主食","calories":260,"protein":5,"carbs":56,"fat":1,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"BBQ007","name":"烧烤 - 生菜包菜 150g","cuisine":"烧烤","category":"青菜","calories":45,"protein":3,"carbs":8,"fat":1,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"BBQ008","name":"烧烤 - 酱料 1份","cuisine":"烧烤","category":"调味","calories":120,"protein":2,"carbs":16,"fat":6,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"HP009","name":"火锅 - 娃娃菜 200g","cuisine":"火锅","category":"青菜","calories":35,"protein":3,"carbs":6,"fat":0.5,"fiber":3,"veggieServings":2},{"id":"HP010","name":"火锅 - 菠菜 200g","cuisine":"火锅","category":"青菜","calories":50,"protein":6,"carbs":7,"fat":1,"fiber":5,"veggieServings":2},{"id":"HP011","name":"火锅 - 生菜 200g","cuisine":"火锅","category":"青菜","calories":35,"protein":3,"carbs":6,"fat":0.5,"fiber":3,"veggieServings":2},{"id":"HP012","name":"火锅 - 金针菇 150g","cuisine":"火锅","category":"菌菇","calories":55,"protein":4,"carbs":11,"fat":0.5,"fiber":4,"veggieServings":1},{"id":"HP013","name":"火锅 - 香菇 150g","cuisine":"火锅","category":"菌菇","calories":55,"protein":4,"carbs":10,"fat":0.5,"fiber":4,"veggieServings":1},{"id":"HP014","name":"火锅 - 玉米 1根","cuisine":"火锅","category":"青菜","calories":120,"protein":4,"carbs":27,"fat":2,"fiber":3,"veggieServings":1},{"id":"HP015","name":"火锅 - 嫩豆腐 200g","cuisine":"火锅","category":"豆腐","calories":150,"protein":16,"carbs":6,"fat":8,"fiber":2},{"id":"HP016","name":"火锅 - 冻豆腐 150g","cuisine":"火锅","category":"豆腐","calories":180,"protein":18,"carbs":7,"fat":10,"fiber":2},{"id":"HP017","name":"火锅 - 腐竹 100g","cuisine":"火锅","category":"豆腐","calories":300,"protein":22,"carbs":15,"fat":18,"fiber":4},{"id":"HP018","name":"火锅 - 沙茶酱 2汤匙","cuisine":"火锅","category":"酱料","calories":180,"protein":4,"carbs":10,"fat":14,"fiber":1},{"id":"HP019","name":"火锅 - 芝麻酱 2汤匙","cuisine":"火锅","category":"酱料","calories":190,"protein":6,"carbs":7,"fat":16,"fiber":2},{"id":"HP020","name":"火锅 - 辣椒油 1汤匙","cuisine":"火锅","category":"酱料","calories":120,"protein":0,"carbs":1,"fat":13,"fiber":0},{"id":"HP021","name":"火锅 - 海鲜酱 2汤匙","cuisine":"火锅","category":"酱料","calories":70,"protein":1,"carbs":16,"fat":0.5,"fiber":1},{"id":"BBQ009","name":"烧烤 - 杏鲍菇 150g","cuisine":"烧烤","category":"青菜","calories":90,"protein":5,"carbs":14,"fat":3,"fiber":5,"veggieServings":1},{"id":"BBQ010","name":"烧烤 - 茄子 200g","cuisine":"烧烤","category":"青菜","calories":160,"protein":4,"carbs":20,"fat":8,"fiber":7,"veggieServings":2},{"id":"BBQ011","name":"烧烤 - 玉米 1根","cuisine":"烧烤","category":"青菜","calories":160,"protein":4,"carbs":29,"fat":5,"fiber":3,"veggieServings":1},{"id":"BBQ012","name":"烧烤 - 豆腐 200g","cuisine":"烧烤","category":"豆腐","calories":210,"protein":18,"carbs":9,"fat":12,"fiber":3},{"id":"BBQ013","name":"烧烤 - 烧烤酱 2汤匙","cuisine":"烧烤","category":"酱料","calories":80,"protein":1,"carbs":18,"fat":1,"fiber":1},{"id":"BBQ014","name":"烧烤 - 蜂蜜烧烤酱 2汤匙","cuisine":"烧烤","category":"酱料","calories":110,"protein":1,"carbs":27,"fat":1,"fiber":0},{"id":"BBQ015","name":"烧烤 - 蒜香牛油酱 2汤匙","cuisine":"烧烤","category":"酱料","calories":200,"protein":1,"carbs":3,"fat":21,"fiber":0},{"id":"KR011","name":"Kimchi 泡菜小碟","cuisine":"韩式","category":"小菜","calories":35,"protein":2,"carbs":6,"fat":0.5,"fiber":3,"veggieServings":1},{"id":"KR012","name":"Kongnamul Muchim 韩式豆芽小菜","cuisine":"韩式","category":"小菜","calories":70,"protein":5,"carbs":7,"fat":3,"fiber":3,"veggieServings":1},{"id":"KR013","name":"Sigeumchi Namul 韩式菠菜小菜","cuisine":"韩式","category":"小菜","calories":80,"protein":4,"carbs":7,"fat":5,"fiber":4,"veggieServings":1},{"id":"KR014","name":"Oi Muchim 韩式凉拌黄瓜","cuisine":"韩式","category":"小菜","calories":60,"protein":2,"carbs":10,"fat":2,"fiber":2,"veggieServings":1},{"id":"KR015","name":"Korean Steamed Egg 韩式蒸蛋","cuisine":"韩式","category":"蛋类","calories":180,"protein":14,"carbs":5,"fat":11,"fiber":0},{"id":"KR016","name":"Dubu Jorim 韩式酱烧豆腐","cuisine":"韩式","category":"豆腐","calories":220,"protein":16,"carbs":12,"fat":13,"fiber":3},{"id":"JP011","name":"Hiyayakko 日式冷豆腐","cuisine":"日式","category":"豆腐","calories":150,"protein":14,"carbs":7,"fat":8,"fiber":2},{"id":"JP012","name":"Edamame 毛豆 150g","cuisine":"日式","category":"小菜","calories":190,"protein":18,"carbs":14,"fat":8,"fiber":8,"veggieServings":1},{"id":"JP013","name":"Goma-ae 胡麻菠菜","cuisine":"日式","category":"青菜","calories":130,"protein":6,"carbs":12,"fat":7,"fiber":5,"veggieServings":1},{"id":"JP014","name":"Seaweed Salad 海藻沙拉","cuisine":"日式","category":"青菜","calories":100,"protein":3,"carbs":16,"fat":3,"fiber":4,"veggieServings":1},{"id":"JP015","name":"Japanese Cabbage Salad 日式卷心菜沙拉","cuisine":"日式","category":"青菜","calories":90,"protein":3,"carbs":12,"fat":4,"fiber":4,"veggieServings":1},{"id":"DR001","name":"Teh Tarik 拉茶","cuisine":"马来西亚","category":"饮料","calories":180,"protein":5,"carbs":30,"fat":5,"fiber":0},{"id":"DR002","name":"Kopi Susu 奶咖啡","cuisine":"马来西亚","category":"饮料","calories":170,"protein":4,"carbs":29,"fat":5,"fiber":0},{"id":"DR003","name":"Milo Ice 冰美禄","cuisine":"马来西亚","category":"饮料","calories":250,"protein":7,"carbs":43,"fat":6,"fiber":2},{"id":"DR004","name":"Lime Juice 青柠汁","cuisine":"马来西亚","category":"饮料","calories":120,"protein":1,"carbs":30,"fat":0,"fiber":1},{"id":"DR005","name":"Thai Milk Tea 泰式奶茶","cuisine":"泰式","category":"饮料","calories":320,"protein":6,"carbs":52,"fat":10,"fiber":0},{"id":"DR006","name":"Thai Green Milk Tea 泰式绿奶茶","cuisine":"泰式","category":"饮料","calories":330,"protein":6,"carbs":54,"fat":10,"fiber":0},{"id":"DR007","name":"Bubble Milk Tea 珍珠奶茶","cuisine":"中式","category":"饮料","calories":450,"protein":6,"carbs":78,"fat":12,"fiber":1},{"id":"DR008","name":"Brown Sugar Boba Milk 黑糖珍珠鲜奶","cuisine":"中式","category":"饮料","calories":520,"protein":9,"carbs":86,"fat":16,"fiber":1},{"id":"DR009","name":"Korean Banana Milk 香蕉牛奶","cuisine":"韩式","category":"饮料","calories":210,"protein":6,"carbs":34,"fat":6,"fiber":0},{"id":"DR010","name":"Matcha Latte 抹茶拿铁","cuisine":"日式","category":"饮料","calories":230,"protein":8,"carbs":32,"fat":8,"fiber":1},{"id":"DR011","name":"Vietnamese Iced Coffee 越南冰咖啡","cuisine":"越南","category":"饮料","calories":240,"protein":5,"carbs":38,"fat":7,"fiber":0},{"id":"DS001","name":"Cendol 煎蕊","cuisine":"马来西亚","category":"甜点","calories":390,"protein":5,"carbs":68,"fat":12,"fiber":3},{"id":"DS002","name":"Ais Kacang ABC 红豆冰","cuisine":"马来西亚","category":"甜点","calories":420,"protein":7,"carbs":82,"fat":9,"fiber":5},{"id":"DS003","name":"Tau Fu Fah 豆腐花","cuisine":"马来西亚","category":"甜点","calories":180,"protein":8,"carbs":28,"fat":4,"fiber":1},{"id":"DS004","name":"Tang Yuan 汤圆 4粒","cuisine":"中式","category":"甜点","calories":300,"protein":5,"carbs":55,"fat":8,"fiber":2},{"id":"DS005","name":"Mango Sago 杨枝甘露","cuisine":"中式","category":"甜点","calories":360,"protein":5,"carbs":62,"fat":11,"fiber":4,"fruitServings":1},{"id":"DS006","name":"Bingsu 韩式刨冰 1人份","cuisine":"韩式","category":"甜点","calories":480,"protein":10,"carbs":82,"fat":13,"fiber":3},{"id":"DS007","name":"Hotteok 韩式糖饼 1个","cuisine":"韩式","category":"甜点","calories":280,"protein":5,"carbs":45,"fat":10,"fiber":2},{"id":"DS008","name":"Mochi 大福 2个","cuisine":"日式","category":"甜点","calories":260,"protein":4,"carbs":52,"fat":4,"fiber":1},{"id":"DS009","name":"Dorayaki 铜锣烧 1个","cuisine":"日式","category":"甜点","calories":230,"protein":5,"carbs":42,"fat":5,"fiber":2},{"id":"DS010","name":"Vietnamese Che 越南甜汤","cuisine":"越南","category":"甜点","calories":330,"protein":6,"carbs":55,"fat":10,"fiber":4}];
+  const BUILTIN_EXTERNAL_FOODS = [{"id":"MY001","name":"Nasi Lemak","cuisine":"马来西亚","category":"主食","calories":650,"protein":20,"carbs":80,"fat":28,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY002","name":"Chicken Rice 海南鸡饭","cuisine":"马来西亚","category":"主食","calories":610,"protein":32,"carbs":72,"fat":20,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"MY003","name":"Char Kuey Teow 炒粿条","cuisine":"马来西亚","category":"主食","calories":720,"protein":24,"carbs":86,"fat":31,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"MY004","name":"Curry Mee 咖喱面","cuisine":"马来西亚","category":"主食","calories":640,"protein":22,"carbs":78,"fat":27,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY005","name":"Pan Mee 板面","cuisine":"马来西亚","category":"主食","calories":520,"protein":24,"carbs":76,"fat":13,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY006","name":"Bak Kut Teh 肉骨茶","cuisine":"马来西亚","category":"汤类","calories":430,"protein":38,"carbs":18,"fat":22,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"MY007","name":"Asam Laksa 亚参叻沙","cuisine":"马来西亚","category":"主食","calories":510,"protein":21,"carbs":73,"fat":14,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY008","name":"Wantan Mee 云吞面","cuisine":"马来西亚","category":"主食","calories":500,"protein":23,"carbs":70,"fat":14,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"MY009","name":"Yong Tau Foo 酿豆腐","cuisine":"马来西亚","category":"综合","calories":420,"protein":30,"carbs":32,"fat":19,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY010","name":"Roti Canai + Dhal","cuisine":"马来西亚","category":"主食","calories":520,"protein":12,"carbs":64,"fat":24,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY011","name":"Mee Goreng Mamak","cuisine":"马来西亚","category":"主食","calories":680,"protein":22,"carbs":88,"fat":27,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY012","name":"Nasi Kandar (1 meat + veg)","cuisine":"马来西亚","category":"主食","calories":780,"protein":32,"carbs":92,"fat":31,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"MY013","name":"Curry Chicken + Rice","cuisine":"马来西亚","category":"主食","calories":700,"protein":34,"carbs":82,"fat":26,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"MY014","name":"Fish Head Noodles 鱼头米粉","cuisine":"马来西亚","category":"汤类","calories":560,"protein":31,"carbs":63,"fat":20,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"MY015","name":"Prawn Mee 虾面","cuisine":"马来西亚","category":"汤类","calories":540,"protein":28,"carbs":69,"fat":16,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN001","name":"番茄炒蛋 + 白饭","cuisine":"中式","category":"主食","calories":520,"protein":19,"carbs":70,"fat":18,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"CN002","name":"宫保鸡丁 + 白饭","cuisine":"中式","category":"主食","calories":650,"protein":35,"carbs":75,"fat":23,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"CN003","name":"麻婆豆腐 + 白饭","cuisine":"中式","category":"主食","calories":580,"protein":24,"carbs":75,"fat":20,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"CN004","name":"叉烧饭","cuisine":"中式","category":"主食","calories":650,"protein":30,"carbs":82,"fat":22,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN005","name":"烧鸭饭","cuisine":"中式","category":"主食","calories":720,"protein":30,"carbs":78,"fat":31,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN006","name":"云吞面","cuisine":"中式","category":"主食","calories":480,"protein":22,"carbs":67,"fat":13,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN007","name":"牛肉面","cuisine":"中式","category":"主食","calories":620,"protein":32,"carbs":72,"fat":22,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN008","name":"小笼包 8个","cuisine":"中式","category":"点心","calories":500,"protein":22,"carbs":58,"fat":20,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN009","name":"蒸鱼 + 白饭","cuisine":"中式","category":"主食","calories":470,"protein":38,"carbs":58,"fat":9,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN010","name":"炒饭","cuisine":"中式","category":"主食","calories":620,"protein":18,"carbs":88,"fat":22,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"CN011","name":"酸辣汤","cuisine":"中式","category":"汤类","calories":180,"protein":9,"carbs":22,"fat":6,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"CN012","name":"粥 + 皮蛋瘦肉","cuisine":"中式","category":"主食","calories":390,"protein":18,"carbs":58,"fat":9,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"JP001","name":"Salmon Sushi Set 三文鱼寿司","cuisine":"日式","category":"主食","calories":520,"protein":28,"carbs":70,"fat":14,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"JP002","name":"Sashimi Set 刺身拼盘","cuisine":"日式","category":"蛋白质","calories":350,"protein":45,"carbs":8,"fat":15,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"JP003","name":"Shoyu Ramen 酱油拉面","cuisine":"日式","category":"主食","calories":620,"protein":28,"carbs":82,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"JP004","name":"Tonkotsu Ramen 豚骨拉面","cuisine":"日式","category":"主食","calories":780,"protein":32,"carbs":85,"fat":34,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"JP005","name":"Udon 乌冬面","cuisine":"日式","category":"主食","calories":480,"protein":18,"carbs":78,"fat":10,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"JP006","name":"Japanese Curry Rice 咖喱饭","cuisine":"日式","category":"主食","calories":720,"protein":24,"carbs":98,"fat":25,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"JP007","name":"Gyudon 牛丼","cuisine":"日式","category":"主食","calories":680,"protein":30,"carbs":88,"fat":23,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"JP008","name":"Oyakodon 亲子丼","cuisine":"日式","category":"主食","calories":620,"protein":32,"carbs":80,"fat":19,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"JP009","name":"Tempura Set 天妇罗定食","cuisine":"日式","category":"主食","calories":760,"protein":25,"carbs":90,"fat":32,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"JP010","name":"Miso Soup 味噌汤","cuisine":"日式","category":"汤类","calories":70,"protein":5,"carbs":8,"fat":2,"fiber":2,"source":"Estimated typical restaurant serving"},{"id":"KR001","name":"Bibimbap 韩式拌饭","cuisine":"韩式","category":"主食","calories":620,"protein":24,"carbs":88,"fat":19,"fiber":8,"source":"Estimated typical restaurant serving"},{"id":"KR002","name":"Kimchi Jjigae 泡菜汤 + 饭","cuisine":"韩式","category":"主食","calories":520,"protein":28,"carbs":63,"fat":17,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"KR003","name":"Sundubu Jjigae 嫩豆腐汤 + 饭","cuisine":"韩式","category":"主食","calories":560,"protein":30,"carbs":65,"fat":19,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR004","name":"Bulgogi + Rice 韩式烤牛肉饭","cuisine":"韩式","category":"主食","calories":700,"protein":38,"carbs":82,"fat":25,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR005","name":"Samgyeopsal 烤五花肉 1人份","cuisine":"韩式","category":"蛋白质","calories":760,"protein":34,"carbs":18,"fat":58,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"KR006","name":"Japchae 韩式炒冬粉","cuisine":"韩式","category":"主食","calories":470,"protein":13,"carbs":72,"fat":15,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR007","name":"Tteokbokki 辣炒年糕","cuisine":"韩式","category":"主食","calories":510,"protein":11,"carbs":92,"fat":11,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"KR008","name":"Kimbap 紫菜包饭 1卷","cuisine":"韩式","category":"主食","calories":430,"protein":14,"carbs":65,"fat":13,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"KR009","name":"Korean Fried Chicken 6块","cuisine":"韩式","category":"蛋白质","calories":690,"protein":38,"carbs":48,"fat":38,"fiber":2,"source":"Estimated typical restaurant serving"},{"id":"KR010","name":"Kimchi Pancake 泡菜煎饼","cuisine":"韩式","category":"小吃","calories":390,"protein":10,"carbs":50,"fat":17,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"TH001","name":"Pad Thai 泰式炒河粉","cuisine":"泰式","category":"主食","calories":650,"protein":24,"carbs":92,"fat":21,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"TH002","name":"Pad Kra Pao + Rice 打抛饭","cuisine":"泰式","category":"主食","calories":620,"protein":32,"carbs":78,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"TH003","name":"Tom Yum Goong 冬阴功","cuisine":"泰式","category":"汤类","calories":220,"protein":20,"carbs":18,"fat":8,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"TH004","name":"Tom Kha Gai 椰奶鸡汤","cuisine":"泰式","category":"汤类","calories":330,"protein":23,"carbs":15,"fat":20,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"TH005","name":"Green Curry + Rice 青咖喱饭","cuisine":"泰式","category":"主食","calories":700,"protein":29,"carbs":80,"fat":30,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH006","name":"Red Curry + Rice 红咖喱饭","cuisine":"泰式","category":"主食","calories":680,"protein":28,"carbs":79,"fat":28,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH007","name":"Thai Pineapple Fried Rice","cuisine":"泰式","category":"主食","calories":670,"protein":19,"carbs":96,"fat":23,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH008","name":"Som Tam 青木瓜沙拉","cuisine":"泰式","category":"青菜","calories":180,"protein":5,"carbs":34,"fat":4,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"TH009","name":"Thai Basil Beef + Rice","cuisine":"泰式","category":"主食","calories":680,"protein":35,"carbs":80,"fat":24,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"TH010","name":"Mango Sticky Rice 芒果糯米饭","cuisine":"泰式","category":"甜点","calories":520,"protein":8,"carbs":92,"fat":15,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"VN001","name":"Pho Bo 越南牛肉粉","cuisine":"越南","category":"主食","calories":510,"protein":30,"carbs":67,"fat":13,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"VN002","name":"Pho Ga 越南鸡肉粉","cuisine":"越南","category":"主食","calories":470,"protein":30,"carbs":63,"fat":10,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"VN003","name":"Banh Mi 越南法包","cuisine":"越南","category":"主食","calories":560,"protein":25,"carbs":70,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN004","name":"Bun Cha 烤肉米粉","cuisine":"越南","category":"主食","calories":620,"protein":30,"carbs":80,"fat":21,"fiber":6,"source":"Estimated typical restaurant serving"},{"id":"VN005","name":"Bun Bo Hue 顺化牛肉粉","cuisine":"越南","category":"主食","calories":590,"protein":31,"carbs":72,"fat":20,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN006","name":"Fresh Spring Rolls 生春卷 4卷","cuisine":"越南","category":"小吃","calories":320,"protein":18,"carbs":44,"fat":8,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN007","name":"Com Tam Broken Rice 碎米饭","cuisine":"越南","category":"主食","calories":680,"protein":32,"carbs":86,"fat":23,"fiber":5,"source":"Estimated typical restaurant serving"},{"id":"VN008","name":"Vietnamese Beef Salad 越式牛肉沙拉","cuisine":"越南","category":"青菜","calories":380,"protein":30,"carbs":26,"fat":18,"fiber":7,"source":"Estimated typical restaurant serving"},{"id":"HP001","name":"火锅 - 牛肉片 150g","cuisine":"火锅","category":"蛋白质","calories":330,"protein":32,"carbs":2,"fat":22,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP002","name":"火锅 - 猪肉片 150g","cuisine":"火锅","category":"蛋白质","calories":360,"protein":30,"carbs":2,"fat":25,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP003","name":"火锅 - 鸡肉 150g","cuisine":"火锅","category":"蛋白质","calories":250,"protein":33,"carbs":2,"fat":11,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP004","name":"火锅 - 虾 150g","cuisine":"火锅","category":"蛋白质","calories":150,"protein":30,"carbs":2,"fat":3,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"HP005","name":"火锅 - 丸类 150g","cuisine":"火锅","category":"蛋白质","calories":300,"protein":18,"carbs":28,"fat":13,"fiber":2,"source":"Estimated typical restaurant serving"},{"id":"HP006","name":"火锅 - 蔬菜拼盘 250g","cuisine":"火锅","category":"青菜","calories":120,"protein":7,"carbs":20,"fat":2,"fiber":9,"source":"Estimated typical restaurant serving"},{"id":"HP007","name":"火锅 - 乌冬/面 1份","cuisine":"火锅","category":"主食","calories":280,"protein":9,"carbs":56,"fat":2,"fiber":3,"source":"Estimated typical restaurant serving"},{"id":"HP008","name":"火锅 - 蘸料 1份","cuisine":"火锅","category":"调味","calories":150,"protein":3,"carbs":12,"fat":10,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"BBQ001","name":"烧烤 - 牛肉 150g","cuisine":"烧烤","category":"蛋白质","calories":390,"protein":34,"carbs":8,"fat":24,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ002","name":"烧烤 - 猪肉 150g","cuisine":"烧烤","category":"蛋白质","calories":420,"protein":32,"carbs":8,"fat":28,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ003","name":"烧烤 - 鸡肉 150g","cuisine":"烧烤","category":"蛋白质","calories":300,"protein":35,"carbs":10,"fat":13,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ004","name":"烧烤 - 虾/海鲜 150g","cuisine":"烧烤","category":"蛋白质","calories":190,"protein":31,"carbs":7,"fat":4,"fiber":0,"source":"Estimated typical restaurant serving"},{"id":"BBQ005","name":"烧烤 - 烤蔬菜 200g","cuisine":"烧烤","category":"青菜","calories":140,"protein":5,"carbs":20,"fat":5,"fiber":7,"source":"Estimated typical restaurant serving"},{"id":"BBQ006","name":"烧烤 - 白饭 1碗","cuisine":"烧烤","category":"主食","calories":260,"protein":5,"carbs":56,"fat":1,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"BBQ007","name":"烧烤 - 生菜包菜 150g","cuisine":"烧烤","category":"青菜","calories":45,"protein":3,"carbs":8,"fat":1,"fiber":4,"source":"Estimated typical restaurant serving"},{"id":"BBQ008","name":"烧烤 - 酱料 1份","cuisine":"烧烤","category":"调味","calories":120,"protein":2,"carbs":16,"fat":6,"fiber":1,"source":"Estimated typical restaurant serving"},{"id":"HP009","name":"火锅 - 娃娃菜 200g","cuisine":"火锅","category":"青菜","calories":35,"protein":3,"carbs":6,"fat":0.5,"fiber":3,"veggieServings":2},{"id":"HP010","name":"火锅 - 菠菜 200g","cuisine":"火锅","category":"青菜","calories":50,"protein":6,"carbs":7,"fat":1,"fiber":5,"veggieServings":2},{"id":"HP011","name":"火锅 - 生菜 200g","cuisine":"火锅","category":"青菜","calories":35,"protein":3,"carbs":6,"fat":0.5,"fiber":3,"veggieServings":2},{"id":"HP012","name":"火锅 - 金针菇 150g","cuisine":"火锅","category":"菌菇","calories":55,"protein":4,"carbs":11,"fat":0.5,"fiber":4,"veggieServings":1},{"id":"HP013","name":"火锅 - 香菇 150g","cuisine":"火锅","category":"菌菇","calories":55,"protein":4,"carbs":10,"fat":0.5,"fiber":4,"veggieServings":1},{"id":"HP014","name":"火锅 - 玉米 1根","cuisine":"火锅","category":"青菜","calories":120,"protein":4,"carbs":27,"fat":2,"fiber":3,"veggieServings":1},{"id":"HP015","name":"火锅 - 嫩豆腐 200g","cuisine":"火锅","category":"豆腐","calories":150,"protein":16,"carbs":6,"fat":8,"fiber":2},{"id":"HP016","name":"火锅 - 冻豆腐 150g","cuisine":"火锅","category":"豆腐","calories":180,"protein":18,"carbs":7,"fat":10,"fiber":2},{"id":"HP017","name":"火锅 - 腐竹 100g","cuisine":"火锅","category":"豆腐","calories":300,"protein":22,"carbs":15,"fat":18,"fiber":4},{"id":"HP018","name":"火锅 - 沙茶酱 2汤匙","cuisine":"火锅","category":"酱料","calories":180,"protein":4,"carbs":10,"fat":14,"fiber":1},{"id":"HP019","name":"火锅 - 芝麻酱 2汤匙","cuisine":"火锅","category":"酱料","calories":190,"protein":6,"carbs":7,"fat":16,"fiber":2},{"id":"HP020","name":"火锅 - 辣椒油 1汤匙","cuisine":"火锅","category":"酱料","calories":120,"protein":0,"carbs":1,"fat":13,"fiber":0},{"id":"HP021","name":"火锅 - 海鲜酱 2汤匙","cuisine":"火锅","category":"酱料","calories":70,"protein":1,"carbs":16,"fat":0.5,"fiber":1},{"id":"BBQ009","name":"烧烤 - 杏鲍菇 150g","cuisine":"烧烤","category":"青菜","calories":90,"protein":5,"carbs":14,"fat":3,"fiber":5,"veggieServings":1},{"id":"BBQ010","name":"烧烤 - 茄子 200g","cuisine":"烧烤","category":"青菜","calories":160,"protein":4,"carbs":20,"fat":8,"fiber":7,"veggieServings":2},{"id":"BBQ011","name":"烧烤 - 玉米 1根","cuisine":"烧烤","category":"青菜","calories":160,"protein":4,"carbs":29,"fat":5,"fiber":3,"veggieServings":1},{"id":"BBQ012","name":"烧烤 - 豆腐 200g","cuisine":"烧烤","category":"豆腐","calories":210,"protein":18,"carbs":9,"fat":12,"fiber":3},{"id":"BBQ013","name":"烧烤 - 烧烤酱 2汤匙","cuisine":"烧烤","category":"酱料","calories":80,"protein":1,"carbs":18,"fat":1,"fiber":1},{"id":"BBQ014","name":"烧烤 - 蜂蜜烧烤酱 2汤匙","cuisine":"烧烤","category":"酱料","calories":110,"protein":1,"carbs":27,"fat":1,"fiber":0},{"id":"BBQ015","name":"烧烤 - 蒜香牛油酱 2汤匙","cuisine":"烧烤","category":"酱料","calories":200,"protein":1,"carbs":3,"fat":21,"fiber":0},{"id":"KR011","name":"Kimchi 泡菜小碟","cuisine":"韩式","category":"小菜","calories":35,"protein":2,"carbs":6,"fat":0.5,"fiber":3,"veggieServings":1},{"id":"KR012","name":"Kongnamul Muchim 韩式豆芽小菜","cuisine":"韩式","category":"小菜","calories":70,"protein":5,"carbs":7,"fat":3,"fiber":3,"veggieServings":1},{"id":"KR013","name":"Sigeumchi Namul 韩式菠菜小菜","cuisine":"韩式","category":"小菜","calories":80,"protein":4,"carbs":7,"fat":5,"fiber":4,"veggieServings":1},{"id":"KR014","name":"Oi Muchim 韩式凉拌黄瓜","cuisine":"韩式","category":"小菜","calories":60,"protein":2,"carbs":10,"fat":2,"fiber":2,"veggieServings":1},{"id":"KR015","name":"Korean Steamed Egg 韩式蒸蛋","cuisine":"韩式","category":"蛋类","calories":180,"protein":14,"carbs":5,"fat":11,"fiber":0},{"id":"KR016","name":"Dubu Jorim 韩式酱烧豆腐","cuisine":"韩式","category":"豆腐","calories":220,"protein":16,"carbs":12,"fat":13,"fiber":3},{"id":"JP011","name":"Hiyayakko 日式冷豆腐","cuisine":"日式","category":"豆腐","calories":150,"protein":14,"carbs":7,"fat":8,"fiber":2},{"id":"JP012","name":"Edamame 毛豆 150g","cuisine":"日式","category":"小菜","calories":190,"protein":18,"carbs":14,"fat":8,"fiber":8,"veggieServings":1},{"id":"JP013","name":"Goma-ae 胡麻菠菜","cuisine":"日式","category":"青菜","calories":130,"protein":6,"carbs":12,"fat":7,"fiber":5,"veggieServings":1},{"id":"JP014","name":"Seaweed Salad 海藻沙拉","cuisine":"日式","category":"青菜","calories":100,"protein":3,"carbs":16,"fat":3,"fiber":4,"veggieServings":1},{"id":"JP015","name":"Japanese Cabbage Salad 日式卷心菜沙拉","cuisine":"日式","category":"青菜","calories":90,"protein":3,"carbs":12,"fat":4,"fiber":4,"veggieServings":1},{"id":"DR001","name":"Teh Tarik 拉茶","cuisine":"马来西亚","category":"饮料","calories":180,"protein":5,"carbs":30,"fat":5,"fiber":0},{"id":"DR002","name":"Kopi Susu 奶咖啡","cuisine":"马来西亚","category":"饮料","calories":170,"protein":4,"carbs":29,"fat":5,"fiber":0},{"id":"DR003","name":"Milo Ice 冰美禄","cuisine":"马来西亚","category":"饮料","calories":250,"protein":7,"carbs":43,"fat":6,"fiber":2},{"id":"DR004","name":"Lime Juice 青柠汁","cuisine":"马来西亚","category":"饮料","calories":120,"protein":1,"carbs":30,"fat":0,"fiber":1},{"id":"DR005","name":"Thai Milk Tea 泰式奶茶","cuisine":"泰式","category":"饮料","calories":320,"protein":6,"carbs":52,"fat":10,"fiber":0},{"id":"DR006","name":"Thai Green Milk Tea 泰式绿奶茶","cuisine":"泰式","category":"饮料","calories":330,"protein":6,"carbs":54,"fat":10,"fiber":0},{"id":"DR007","name":"Bubble Milk Tea 珍珠奶茶","cuisine":"中式","category":"饮料","calories":450,"protein":6,"carbs":78,"fat":12,"fiber":1},{"id":"DR008","name":"Brown Sugar Boba Milk 黑糖珍珠鲜奶","cuisine":"中式","category":"饮料","calories":520,"protein":9,"carbs":86,"fat":16,"fiber":1},{"id":"DR009","name":"Korean Banana Milk 香蕉牛奶","cuisine":"韩式","category":"饮料","calories":210,"protein":6,"carbs":34,"fat":6,"fiber":0},{"id":"DR010","name":"Matcha Latte 抹茶拿铁","cuisine":"日式","category":"饮料","calories":230,"protein":8,"carbs":32,"fat":8,"fiber":1},{"id":"DR011","name":"Vietnamese Iced Coffee 越南冰咖啡","cuisine":"越南","category":"饮料","calories":240,"protein":5,"carbs":38,"fat":7,"fiber":0},{"id":"DS001","name":"Cendol 煎蕊","cuisine":"马来西亚","category":"甜点","calories":390,"protein":5,"carbs":68,"fat":12,"fiber":3},{"id":"DS002","name":"Ais Kacang ABC 红豆冰","cuisine":"马来西亚","category":"甜点","calories":420,"protein":7,"carbs":82,"fat":9,"fiber":5},{"id":"DS003","name":"Tau Fu Fah 豆腐花","cuisine":"马来西亚","category":"甜点","calories":180,"protein":8,"carbs":28,"fat":4,"fiber":1},{"id":"DS004","name":"Tang Yuan 汤圆 4粒","cuisine":"中式","category":"甜点","calories":300,"protein":5,"carbs":55,"fat":8,"fiber":2},{"id":"DS005","name":"Mango Sago 杨枝甘露","cuisine":"中式","category":"甜点","calories":360,"protein":5,"carbs":62,"fat":11,"fiber":4,"fruitServings":1},{"id":"DS006","name":"Bingsu 韩式刨冰 1人份","cuisine":"韩式","category":"甜点","calories":480,"protein":10,"carbs":82,"fat":13,"fiber":3},{"id":"DS007","name":"Hotteok 韩式糖饼 1个","cuisine":"韩式","category":"甜点","calories":280,"protein":5,"carbs":45,"fat":10,"fiber":2},{"id":"DS008","name":"Mochi 大福 2个","cuisine":"日式","category":"甜点","calories":260,"protein":4,"carbs":52,"fat":4,"fiber":1},{"id":"DS009","name":"Dorayaki 铜锣烧 1个","cuisine":"日式","category":"甜点","calories":230,"protein":5,"carbs":42,"fat":5,"fiber":2},{"id":"DS010","name":"Vietnamese Che 越南甜汤","cuisine":"越南","category":"甜点","calories":330,"protein":6,"carbs":55,"fat":10,"fiber":4}];
+
+  let customExternalFoods=[];
+  let EXTERNAL_FOODS=[...BUILTIN_EXTERNAL_FOODS];
+
+  function rebuildExternalFoods(){
+    EXTERNAL_FOODS=[...BUILTIN_EXTERNAL_FOODS,...customExternalFoods];
+  }
+
+  async function loadCustomExternalFoods(){
+    try{
+      const data=await apiRequest('getExternalFoods');
+      customExternalFoods=Array.isArray(data?.externalFoods)?data.externalFoods:[];
+    }catch(e){
+      console.warn('自定义外食读取失败：',e);
+      customExternalFoods=[];
+    }
+    rebuildExternalFoods();
+  }
+
   const CUISINES = ['全部','马来西亚','中式','日式','韩式','泰式','越南','火锅','烧烤'];
   let selectedFoodId = '';
   let searchTerm = '';
@@ -10391,6 +10741,34 @@ function renderMenu() {
     style.id='externalDiningStyle';
     style.textContent=`
       .external-dining-card{margin-top:12px;background:#151b23;border:1px solid #2b3541;border-radius:18px;padding:12px;color:#edf1f6}
+      .external-dining-launcher{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#151b23;border:1px solid #2b3541;border-radius:18px;padding:12px;color:#edf1f6}
+      .external-dining-launch-btn{border:1px solid #40547f;background:#25304f;color:#eef3ff;border-radius:12px;padding:9px 13px;font-size:.72rem;font-weight:800;cursor:pointer;white-space:nowrap}
+      .external-dining-modal{display:none;position:fixed;inset:0;z-index:12500;background:rgba(4,7,12,.80);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px;overflow-y:auto}
+      .external-dining-modal.open{display:flex}
+      .external-dining-modal-card{position:relative;width:min(820px,94vw);max-height:88dvh;overflow-y:auto;background:#151b23;border:1px solid #354252;border-radius:20px;padding:14px;color:#edf1f6;box-shadow:0 24px 70px rgba(0,0,0,.58)}
+      .external-modal-close{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid #3a4756;background:#1b2430;color:#c8d0dc;cursor:pointer;font-size:1rem}
+      .external-top-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}
+      .external-add-food-btn{border:1px solid #3b5c4d;background:#1d3b2e;color:#a8e6c5;border-radius:11px;padding:7px 10px;font-size:.68rem;font-weight:800;cursor:pointer}
+      .external-custom-badge{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:8px;background:#3b2e51;color:#d4c5f0;font-size:.53rem}
+      .external-custom-modal{display:none;position:fixed;inset:0;z-index:12600;background:rgba(4,7,12,.84);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:14px}
+      .external-custom-modal.open{display:flex}
+      .external-custom-card{width:min(520px,94vw);max-height:88dvh;overflow-y:auto;background:#161d26;border:1px solid #3a4756;border-radius:20px;padding:15px;color:#edf2f8}
+      .external-custom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .external-custom-grid .full{grid-column:1/-1}
+      .external-custom-grid label{display:block;font-size:.64rem;color:#aeb9c8;margin-bottom:4px;font-weight:700}
+      .external-custom-grid input,.external-custom-grid select{width:100%;min-width:0;height:40px;box-sizing:border-box;background:#1b2430;color:#eef3fa;border:1px solid #364657;border-radius:11px;padding:0 10px}
+      .external-custom-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:12px}
+      .external-custom-actions button{border-radius:11px;padding:8px 11px;font-weight:800;cursor:pointer}
+      .external-custom-cancel{background:#202934;color:#c7d0da;border:1px solid #394757}
+      .external-custom-save{background:#1d3b2e;color:#a8e6c5;border:1px solid #3b5c4d}
+      @media(max-width:600px){
+        .external-dining-launcher{align-items:flex-start;flex-direction:column}
+        .external-dining-launch-btn{width:100%}
+        .external-dining-modal-card{width:94vw;max-height:88dvh}
+        .external-custom-grid{grid-template-columns:1fr}
+        .external-custom-grid .full{grid-column:auto}
+      }
+
       .external-dining-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
       .external-dining-title{font-weight:800;color:#e9edf3}
       .external-dining-note{font-size:.67rem;color:#7f8997;margin-top:3px;line-height:1.5}
@@ -10433,7 +10811,7 @@ function renderMenu() {
     const rows=EXTERNAL_FOODS.filter(foodMatches).slice(0,80);
     box.innerHTML=rows.length?rows.map(f=>`
       <button type="button" class="external-food-btn ${f.id===selectedFoodId?'active':''}" data-external-food="${esc(f.id)}">
-        <b>${esc(f.name)} <span class="external-fav-toggle" data-fav-id="${esc(f.id)}">${getExternalFavorites().includes(f.id)?'★':'☆'}</span></b>
+        <b>${esc(f.name)} ${f.custom?'<span class="external-custom-badge">我的</span>':''} <span class="external-fav-toggle" data-fav-id="${esc(f.id)}">${getExternalFavorites().includes(f.id)?'★':'☆'}</span></b>
         <span>${esc(f.cuisine)} · ${esc(f.category)} · ≈${f.calories} kcal/份</span>
       </button>
     `).join(''):'<div class="external-dining-note">找不到相符菜品。</div>';
@@ -10660,86 +11038,223 @@ function renderMenu() {
 
   function injectUI() {
     const nutritionPanel=document.getElementById('nutritionPanel');
-    if(!nutritionPanel || document.getElementById('externalDiningCard'))return false;
+    if(!nutritionPanel || document.getElementById('externalDiningLauncher'))return false;
     const mealShare=nutritionPanel.querySelector('.meal-share-card');
     if(!mealShare)return false;
 
-    const card=document.createElement('div');
-    card.id='externalDiningCard';
-    card.className='external-dining-card';
-    card.innerHTML=`
-      <div class="external-dining-head">
-        <div>
-          <div class="external-dining-title">🍽️ 外食记录</div>
-          <div class="external-dining-note">餐厅、外卖、火锅、烧烤也计入家庭营养。选择菜品后按标准份量估算。</div>
-        </div>
+    const launcher=document.createElement('div');
+    launcher.id='externalDiningLauncher';
+    launcher.className='external-dining-launcher';
+    launcher.innerHTML=`
+      <div>
+        <div class="external-dining-title">🍽️ 外食</div>
+        <div class="external-dining-note">有外食时才记录；不会扣减家里库存。</div>
       </div>
-      <div class="external-cuisine-row" id="externalCuisineRow"></div>
-      <div class="external-date-diners">
-        <div class="v2-field">
-          <label>用餐日期</label>
-          <input type="date" id="externalMealDate">
+      <button type="button" class="external-dining-launch-btn" id="openExternalDiningBtn">🍽️ 记录外食</button>
+    `;
+    mealShare.insertAdjacentElement('afterend',launcher);
+
+    const modal=document.createElement('div');
+    modal.id='externalDiningModal';
+    modal.className='external-dining-modal';
+    modal.innerHTML=`
+      <div class="external-dining-modal-card">
+        <button type="button" class="external-modal-close" id="closeExternalDiningBtn">×</button>
+        <div class="external-dining-head">
+          <div>
+            <div class="external-dining-title">🍽️ 记录外食</div>
+            <div class="external-dining-note">餐厅、外卖、火锅、烧烤都可以记录。现有选择不够时可自行添加。</div>
+          </div>
         </div>
-        <div class="v2-field">
-          <label>餐别</label>
-          <select id="externalMealType">
-            <option value="早餐">🌅 早餐</option>
-            <option value="午餐">☀️ 午餐</option>
-            <option value="晚餐" selected>🌙 晚餐</option>
-            <option value="加餐">🍵 加餐 / 饮料甜点</option>
+
+        <div class="external-top-actions">
+          <button type="button" class="external-add-food-btn" id="openAddExternalFoodBtn">＋ 添加外食菜品</button>
+        </div>
+
+        <div class="external-cuisine-row" id="externalCuisineRow"></div>
+
+        <div class="external-date-diners">
+          <div class="v2-field">
+            <label>用餐日期</label>
+            <input type="date" id="externalMealDate">
+          </div>
+          <div class="v2-field">
+            <label>餐别</label>
+            <select id="externalMealType">
+              <option value="早餐">🌅 早餐</option>
+              <option value="午餐">☀️ 午餐</option>
+              <option value="晚餐" selected>🌙 晚餐</option>
+              <option value="加餐">🍵 加餐 / 饮料甜点</option>
+            </select>
+          </div>
+          <div class="external-diners-box">
+            <div class="external-diners-title"><span>一起吃的人</span><span id="externalDinerCount">0人</span></div>
+            <div class="external-diner-chips" id="externalDiners"></div>
+          </div>
+        </div>
+
+        <div class="external-search-row" style="margin-top:8px;">
+          <input id="externalFoodSearch" placeholder="搜索：Nasi Lemak / Pho / 火锅牛肉…">
+        </div>
+
+        <div class="external-quick-section">
+          <div class="external-quick-title"><span>⭐ 常吃</span><span>🕘 最近外食</span></div>
+          <div class="external-quick-list" id="externalFavoriteFoods"></div>
+          <div class="external-quick-list" id="externalRecentFoods" style="margin-top:6px;"></div>
+        </div>
+
+        <div class="external-results" id="externalFoodResults"></div>
+
+        <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
+          <label style="font-size:.68rem;color:#9aa5b2;">份量</label>
+          <select id="externalServings" style="max-width:110px;background:#1c232d;color:#edf1f6;border:1px solid #36414e;border-radius:11px;padding:7px 9px;">
+            <option value="0.5">0.5 份</option>
+            <option value="1" selected>1 份</option>
+            <option value="1.5">1.5 份</option>
+            <option value="2">2 份</option>
+            <option value="3">3 份</option>
           </select>
         </div>
-        <div class="external-diners-box">
-          <div class="external-diners-title"><span>一起吃的人</span><span id="externalDinerCount">0人</span></div>
-          <div class="external-diner-chips" id="externalDiners"></div>
+
+        <div class="external-selected" id="externalSelectedFood"></div>
+        <div class="external-action-row"><button type="button" class="external-save-btn" id="saveExternalMealBtn">🍽️ 加入这餐</button></div>
+        <div class="external-disclaimer">⚠️ 内置外食营养是典型餐厅份量估算；自定义菜品以你填写的营养数据为准。</div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    const customModal=document.createElement('div');
+    customModal.id='addExternalFoodModal';
+    customModal.className='external-custom-modal';
+    customModal.innerHTML=`
+      <div class="external-custom-card">
+        <div class="external-dining-head">
+          <div>
+            <div class="external-dining-title">＋ 添加外食菜品</div>
+            <div class="external-dining-note">保存后会出现在外食搜索和菜系筛选里。</div>
+          </div>
+        </div>
+
+        <div class="external-custom-grid" style="margin-top:10px;">
+          <div class="full"><label>菜品名称</label><input id="customExternalName" placeholder="例如：Restoran ABC 招牌鱼头米粉"></div>
+          <div><label>菜系</label><input id="customExternalCuisine" placeholder="例如：马来西亚 / 中式"></div>
+          <div>
+            <label>分类</label>
+            <select id="customExternalCategory">
+              <option value="主食">主食</option><option value="蛋白质">蛋白质</option><option value="蔬菜">蔬菜</option>
+              <option value="汤类">汤类</option><option value="小吃">小吃</option><option value="甜点">甜点</option>
+              <option value="饮料">饮料</option><option value="综合">综合</option>
+            </select>
+          </div>
+          <div><label>热量 kcal / 份</label><input id="customExternalCalories" type="number" min="0" step="1"></div>
+          <div><label>蛋白质 g</label><input id="customExternalProtein" type="number" min="0" step="0.1"></div>
+          <div><label>碳水 g</label><input id="customExternalCarbs" type="number" min="0" step="0.1"></div>
+          <div><label>脂肪 g</label><input id="customExternalFat" type="number" min="0" step="0.1"></div>
+          <div><label>纤维 g</label><input id="customExternalFiber" type="number" min="0" step="0.1"></div>
+          <div><label>蔬菜份数</label><input id="customExternalVeggie" type="number" min="0" step="0.1" value="0"></div>
+          <div><label>水果份数</label><input id="customExternalFruit" type="number" min="0" step="0.1" value="0"></div>
+        </div>
+
+        <div class="external-custom-actions">
+          <button type="button" class="external-custom-cancel" id="cancelAddExternalFoodBtn">取消</button>
+          <button type="button" class="external-custom-save" id="saveCustomExternalFoodBtn">💾 保存菜品</button>
         </div>
       </div>
-      <div class="external-search-row" style="margin-top:8px;">
-        <input id="externalFoodSearch" placeholder="搜索：Nasi Lemak / Pho / 火锅牛肉…">
-      </div>
-      <div class="external-quick-section">
-        <div class="external-quick-title"><span>⭐ 常吃</span><span>🕘 最近外食</span></div>
-        <div class="external-quick-list" id="externalFavoriteFoods"></div>
-        <div class="external-quick-list" id="externalRecentFoods" style="margin-top:6px;"></div>
-      </div>
-      <div class="external-results" id="externalFoodResults"></div>
-      <div style="margin-top:8px;display:flex;align-items:center;gap:8px;">
-        <label style="font-size:.68rem;color:#9aa5b2;">份量</label>
-        <select id="externalServings" style="max-width:110px;background:#1c232d;color:#edf1f6;border:1px solid #36414e;border-radius:11px;padding:7px 9px;">
-          <option value="0.5">0.5 份</option>
-          <option value="1" selected>1 份</option>
-          <option value="1.5">1.5 份</option>
-          <option value="2">2 份</option>
-          <option value="3">3 份</option>
-        </select>
-      </div>
-      <div class="external-selected" id="externalSelectedFood"></div>
-      <div class="external-action-row"><button type="button" class="external-save-btn" id="saveExternalMealBtn">🍽️ 加入这餐</button></div>
-      <div class="external-disclaimer">⚠️ 外食营养为典型餐厅份量估算，实际油、糖、酱汁及份量会有差异。火锅/烧烤建议把肉类、蔬菜、主食、蘸料分别加入，估算会更接近实际。</div>
     `;
-    mealShare.insertAdjacentElement('afterend',card);
+    document.body.appendChild(customModal);
 
-    const cuisineRow=card.querySelector('#externalCuisineRow');
-    cuisineRow.innerHTML=CUISINES.map(c=>`<button type="button" class="external-cuisine-btn ${c==='全部'?'active':''}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join('');
-    cuisineRow.querySelectorAll('[data-cuisine]').forEach(btn=>btn.addEventListener('click',()=>{
-      cuisineFilter=btn.dataset.cuisine;
-      cuisineRow.querySelectorAll('.external-cuisine-btn').forEach(x=>x.classList.toggle('active',x.dataset.cuisine===cuisineFilter));
+    const cuisineRow=modal.querySelector('#externalCuisineRow');
+
+    function rebuildCuisineButtons(){
+      const dynamic=[...new Set(EXTERNAL_FOODS.map(x=>x.cuisine).filter(Boolean))].sort();
+      const all=['全部',...dynamic];
+      if(!all.includes(cuisineFilter))cuisineFilter='全部';
+      cuisineRow.innerHTML=all.map(c=>`<button type="button" class="external-cuisine-btn ${c===cuisineFilter?'active':''}" data-cuisine="${esc(c)}">${esc(c)}</button>`).join('');
+      cuisineRow.querySelectorAll('[data-cuisine]').forEach(btn=>btn.addEventListener('click',()=>{
+        cuisineFilter=btn.dataset.cuisine;
+        cuisineRow.querySelectorAll('.external-cuisine-btn').forEach(x=>x.classList.toggle('active',x.dataset.cuisine===cuisineFilter));
+        renderResults(true);
+      }));
+    }
+
+    const openDining=()=>{
+      modal.classList.add('open');
+      const extDate=modal.querySelector('#externalMealDate');
+      if(extDate)extDate.value=document.getElementById('nutritionMealDate')?.value||formatDate(new Date());
+      renderExternalDiners();
+      rebuildCuisineButtons();
       renderResults(true);
-    }));
-    const extDate=card.querySelector('#externalMealDate');
-    if(extDate)extDate.value=document.getElementById('nutritionMealDate')?.value||formatDate(new Date());
-    renderExternalDiners();
+      renderExternalQuickLists();
+    };
+    const closeDining=()=>modal.classList.remove('open');
+    const openCustom=()=>customModal.classList.add('open');
+    const closeCustom=()=>customModal.classList.remove('open');
+
+    launcher.querySelector('#openExternalDiningBtn').addEventListener('click',openDining);
+    modal.querySelector('#closeExternalDiningBtn').addEventListener('click',closeDining);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeDining();});
+    modal.querySelector('#openAddExternalFoodBtn').addEventListener('click',openCustom);
+
+    customModal.querySelector('#cancelAddExternalFoodBtn').addEventListener('click',closeCustom);
+    customModal.addEventListener('click',e=>{if(e.target===customModal)closeCustom();});
+
+    const extDate=modal.querySelector('#externalMealDate');
     extDate?.addEventListener('change',renderExternalDiners);
-    card.querySelector('#externalMealType')?.addEventListener('change',renderExternalDiners);
-    card.querySelector('#externalFoodSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim();renderResults(true);});
-    card.querySelector('#externalServings').addEventListener('change',renderSelectedFood);
-    card.querySelector('#saveExternalMealBtn').addEventListener('click',recordExternalMeal);
+    modal.querySelector('#externalMealType')?.addEventListener('change',renderExternalDiners);
+    modal.querySelector('#externalFoodSearch').addEventListener('input',e=>{searchTerm=e.target.value.trim();renderResults(true);});
+    modal.querySelector('#externalServings').addEventListener('change',renderSelectedFood);
+    modal.querySelector('#saveExternalMealBtn').addEventListener('click',recordExternalMeal);
+
+    customModal.querySelector('#saveCustomExternalFoodBtn').addEventListener('click',async()=>{
+      const val=id=>document.getElementById(id)?.value||'';
+      const name=val('customExternalName').trim();
+      const cuisine=val('customExternalCuisine').trim()||'自定义';
+      const category=val('customExternalCategory')||'综合';
+      if(!name)return alert('请输入菜品名称');
+
+      const food={
+        name,cuisine,category,
+        calories:Number(val('customExternalCalories')||0),
+        protein:Number(val('customExternalProtein')||0),
+        carbs:Number(val('customExternalCarbs')||0),
+        fat:Number(val('customExternalFat')||0),
+        fiber:Number(val('customExternalFiber')||0),
+        veggieServings:Number(val('customExternalVeggie')||0),
+        fruitServings:Number(val('customExternalFruit')||0)
+      };
+
+      const btn=document.getElementById('saveCustomExternalFoodBtn');
+      btn.disabled=true;btn.textContent='保存中…';
+      try{
+        const data=await apiRequest('saveExternalFood',{food},'getExternalFoods');
+        customExternalFoods=Array.isArray(data?.externalFoods)?data.externalFoods:customExternalFoods;
+        rebuildExternalFoods();
+        rebuildCuisineButtons();
+        renderResults(true);
+        closeCustom();
+        document.getElementById('customExternalName').value='';
+        alert('✅ 外食菜品已添加');
+      }catch(e){
+        alert('❌ 添加外食菜品失败：'+(e?.message||e));
+      }finally{
+        btn.disabled=false;btn.textContent='💾 保存菜品';
+      }
+    });
+
+    document.addEventListener('keydown',e=>{
+      if(e.key!=='Escape')return;
+      if(customModal.classList.contains('open'))closeCustom();
+      else if(modal.classList.contains('open'))closeDining();
+    });
+
+    rebuildCuisineButtons();
     renderResults(true);
     return true;
   }
 
-  function init() {
+  async function init() {
     injectStyle();
+    await loadCustomExternalFoods();
     let tries=0;
     const timer=setInterval(()=>{
       tries++;
