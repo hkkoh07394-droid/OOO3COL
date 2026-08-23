@@ -5930,6 +5930,46 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
 #recordPagePanel.active{width:100%!important;max-width:none!important}
 @media(max-width:600px){.menu-record-toolbar{justify-content:stretch}.menu-record-btn{width:100%;justify-content:center}}
 
+
+
+/* =========================================================
+   v5.2.3 — pasted HTML purchase fixes
+   ========================================================= */
+
+/* 采购日期固定在记录采购表单内 */
+#purchaseCalendarModal{
+  display:none !important;
+}
+
+#purchasePanel #purchaseDate{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:42px !important;
+  box-sizing:border-box !important;
+
+  padding:0 12px !important;
+  border:1px solid #34445a !important;
+  border-radius:12px !important;
+
+  background:#1b222c !important;
+  color:#e7edf5 !important;
+  color-scheme:dark !important;
+
+  font-size:.76rem !important;
+  font-weight:700 !important;
+  text-align:left !important;
+
+  -webkit-appearance:auto !important;
+  appearance:auto !important;
+}
+
+#purchasePanel #purchaseDate::-webkit-calendar-picker-indicator{
+  opacity:.9 !important;
+  cursor:pointer !important;
+}
+
 </style>
 </head>
 <body>
@@ -6243,7 +6283,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
 
     
 
-<div class="v2-field"><label>日期</label><input type="text" id="purchaseDate" readonly inputmode="none" placeholder="选择日期"></div>
+<div class="v2-field"><label>日期</label><input type="date" id="purchaseDate"></div>
 <div class="v2-field"><label>渠道类型</label><select id="purchaseSourceType"><option>Supermarket</option><option>Marketplace</option><option>Online Store</option><option>Other</option></select></div>
 <div class="v2-field">
   <label>渠道 / 超市</label>
@@ -6685,7 +6725,7 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxRD4eH-8Fm1svLvaxUgdLJPn9CTw7sae-UQ9W17WBcCWG9okO6pj6Phr5-iKPy-AQ/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbzTXL8xBrWNFRNdqKcnMkoFu5vfTyju93zO-G2qaox2gkne4aUYuMqrV4ntNVzn_A/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
@@ -8065,6 +8105,22 @@ function renderInventoryGrid(){
       // v2.7.1: preview intentionally disabled.
     }
 
+
+    async function syncHistoricalPurchaseInventoryIfSupported(){
+      try{
+        const result=await apiRequest('syncPurchaseInventory');
+        if(result?.success){
+          const stockData=await apiRequest('getStockState');
+          applyStockState(stockData);
+          if(typeof renderInventory==='function')renderInventory();
+          if(typeof renderPurchaseDashboard==='function')renderPurchaseDashboard();
+        }
+      }catch(_){
+        // Older Code.gs may not have this action yet.
+        // Keep the HTML usable without showing an error.
+      }
+    }
+
     async function savePurchaseUI(){
       const btn = document.getElementById('savePurchaseBtn');
       btn.disabled = true;
@@ -8090,9 +8146,21 @@ function renderInventoryGrid(){
         if (!purchase.source) return alert('请先选择或添加购买渠道');
         if (!(purchase.qty > 0)) return alert('数量必须大于 0');
         if (purchase.unitPrice < 0) return alert('小票价格不能小于 0');
-        const data = await apiRequest('savePurchase', {purchase}, 'getPurchases');
+        const [data, stockData] = await Promise.all([
+          apiRequest('savePurchase', {purchase}, 'getPurchases'),
+          apiRequest('getStockState')
+        ]);
+
         applyPurchaseState(data);
-        renderSourceOptions(); renderMonthlyPurchaseSummary(); renderPriceComparison();
+        applyStockState(stockData);
+
+        renderSourceOptions();
+        renderMonthlyPurchaseSummary();
+        renderPriceComparison();
+
+        if(document.getElementById('inventoryModal')?.style.display==='flex'){
+          renderInventory();
+        }
         alert(`✅ 采购已保存：${money(data.purchases?.at(-1)?.total || purchase.qty*purchase.unitPrice+purchase.shipping-purchase.discount)}`);
         clearPurchaseForm();
       } catch(e){ alert('❌ 保存采购失败：' + e.message); }
@@ -8585,6 +8653,7 @@ function renderInventoryGrid(){
       if(panelId==='purchaseFinancePanel'){
         showPurchaseOverview();
         renderPurchaseDashboard();
+        syncHistoricalPurchaseInventoryIfSupported();
       }
       if(panelId==='recordPagePanel'){renderFinalDecisions();renderShoppingList();}
       window.scrollTo({top:0,behavior:'auto'});
@@ -9342,10 +9411,6 @@ function renderInventoryGrid(){
 
       document.getElementById('purchaseSourceType').addEventListener('change',renderSourceOptions);
       document.getElementById('confirmFinalMenuBtn')?.addEventListener('click',confirmStagedFinalMenu);
-      document.getElementById('purchaseDate').addEventListener('click',openPurchaseCalendar);
-      document.getElementById('purchaseCalPrev').addEventListener('click',()=>{purchaseCalendarCursor.setMonth(purchaseCalendarCursor.getMonth()-1);renderPurchaseCalendar();});
-      document.getElementById('purchaseCalNext').addEventListener('click',()=>{purchaseCalendarCursor.setMonth(purchaseCalendarCursor.getMonth()+1);renderPurchaseCalendar();});
-      document.getElementById('purchaseCalendarModal').addEventListener('click',e=>{if(e.target.id==='purchaseCalendarModal')closePurchaseCalendar();});
       document.getElementById('savePurchaseBtn').addEventListener('click',savePurchaseUI);
       document.getElementById('clearPurchaseBtn').addEventListener('click',clearPurchaseForm);
       document.getElementById('showPurchaseEntryBtn')?.addEventListener('click',showPurchaseEntryMode);
