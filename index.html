@@ -5970,6 +5970,125 @@ body.inventory-modal-open #pricePanel.finance-mobile-sheet-open{
   cursor:pointer !important;
 }
 
+
+
+/* =========================================================
+   v5.2.4 — 新增渠道 / 新增分店弹窗层级修复
+   必须在「记录采购」页面上方，不需要先关闭采购表
+   ========================================================= */
+#quickSourceModal,
+#quickBranchModal{
+  display:none;
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+
+  align-items:center !important;
+  justify-content:center !important;
+
+  padding:14px !important;
+  box-sizing:border-box !important;
+
+  background:rgba(4,7,12,.78) !important;
+  backdrop-filter:blur(5px) !important;
+  -webkit-backdrop-filter:blur(5px) !important;
+
+  /* Finance sheet/header = 9500/9600. Keep quick dialogs above them. */
+  z-index:12000 !important;
+
+  overflow-y:auto !important;
+  overscroll-behavior:contain !important;
+}
+
+#quickSourceModal > .modal-card,
+#quickBranchModal > .modal-card{
+  position:relative !important;
+  z-index:12001 !important;
+
+  width:min(420px,92vw) !important;
+  max-width:420px !important;
+  max-height:82dvh !important;
+
+  margin:auto !important;
+  padding:16px !important;
+
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+
+  box-sizing:border-box !important;
+
+  background:#161d26 !important;
+  border:1px solid #374454 !important;
+  border-radius:20px !important;
+
+  color:#edf2f8 !important;
+  box-shadow:0 24px 70px rgba(0,0,0,.58) !important;
+}
+
+#quickSourceModal .form-group,
+#quickBranchModal .form-group{
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+}
+
+#quickSourceModal input,
+#quickBranchModal input{
+  display:block !important;
+  width:100% !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  height:42px !important;
+
+  box-sizing:border-box !important;
+
+  padding:0 11px !important;
+  border:1px solid #364657 !important;
+  border-radius:12px !important;
+
+  background:#1b2430 !important;
+  color:#eef3fa !important;
+
+  font-size:.78rem !important;
+}
+
+#quickSourceModal label,
+#quickBranchModal label{
+  color:#aeb9c8 !important;
+}
+
+#quickSourceModal h3,
+#quickBranchModal h3{
+  color:#eef3fa !important;
+}
+
+/* Prevent the underlying finance form from taking pointer focus while dialog is open. */
+body.quick-store-modal-open{
+  overflow:hidden !important;
+}
+
+body.quick-store-modal-open #purchaseFinancePanel{
+  pointer-events:none !important;
+}
+
+body.quick-store-modal-open #quickSourceModal,
+body.quick-store-modal-open #quickBranchModal,
+body.quick-store-modal-open #quickSourceModal *,
+body.quick-store-modal-open #quickBranchModal *{
+  pointer-events:auto !important;
+}
+
+@media(max-width:600px){
+  #quickSourceModal > .modal-card,
+  #quickBranchModal > .modal-card{
+    width:94vw !important;
+    max-width:94vw !important;
+    max-height:86dvh !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7594,13 +7713,33 @@ function renderInventoryGrid(){
       if(preferred && names.includes(preferred)) branchSelect.value = preferred;
     }
 
+
+    function showQuickStoreModal(id){
+      const modal=document.getElementById(id);
+      if(!modal)return;
+      document.body.classList.add('quick-store-modal-open');
+      modal.style.display='flex';
+    }
+
+    function hideQuickStoreModal(id){
+      const modal=document.getElementById(id);
+      if(modal)modal.style.display='none';
+
+      const anyOpen=['quickSourceModal','quickBranchModal']
+        .some(mid=>document.getElementById(mid)?.style.display==='flex');
+
+      if(!anyOpen){
+        document.body.classList.remove('quick-store-modal-open');
+      }
+    }
+
     function openQuickBranchModal(){
       const source = (document.getElementById('purchaseSource')?.value || '').trim();
       if(!source){ alert('请先选择渠道 / 超市'); return; }
       document.getElementById('quickBranchSource').value = source;
       document.getElementById('quickBranchName').value = '';
       document.getElementById('quickBranchLocation').value = '';
-      document.getElementById('quickBranchModal').style.display = 'flex';
+      showQuickStoreModal('quickBranchModal');
       setTimeout(()=>document.getElementById('quickBranchName').focus(),80);
     }
 
@@ -7621,7 +7760,7 @@ function renderInventoryGrid(){
         renderSourceOptions();
         updatePurchaseBranchOptions(branch);
         renderStoreList();
-        document.getElementById('quickBranchModal').style.display='none';
+        hideQuickStoreModal('quickBranchModal');
       }catch(e){ alert('保存分店 / 店铺失败：'+e.message); }
     }
 
@@ -8336,7 +8475,7 @@ function renderInventoryGrid(){
       const type=document.getElementById('purchaseSourceType').value;
       document.getElementById('quickSourceType').value=type;
       document.getElementById('quickSourceName').value='';
-      document.getElementById('quickSourceModal').style.display='flex';
+      showQuickStoreModal('quickSourceModal');
       setTimeout(()=>document.getElementById('quickSourceName').focus(),80);
     }
 
@@ -8355,7 +8494,7 @@ function renderInventoryGrid(){
         renderSourceOptions();
         document.getElementById('purchaseSource').value=source;
         updatePurchaseBranchOptions();
-        document.getElementById('quickSourceModal').style.display='none';
+        hideQuickStoreModal('quickSourceModal');
       }catch(e){
         alert('添加购买渠道失败：'+e.message);
       }finally{
@@ -9427,9 +9566,9 @@ function renderInventoryGrid(){
       document.getElementById('priceSearchItem').addEventListener('keydown',e=>{if(e.key==='Enter')renderPriceComparison();});
       document.getElementById('purchaseSource').addEventListener('change',()=>updatePurchaseBranchOptions());
       document.getElementById('quickAddSourceBtn')?.addEventListener('click',openQuickSourceModal);
-      document.getElementById('cancelQuickSourceBtn')?.addEventListener('click',()=>document.getElementById('quickSourceModal').style.display='none');
+      document.getElementById('cancelQuickSourceBtn')?.addEventListener('click',()=>hideQuickStoreModal('quickSourceModal'));
       document.getElementById('saveQuickSourceBtn')?.addEventListener('click',saveQuickSource);
-      document.getElementById('quickSourceModal')?.addEventListener('click',e=>{if(e.target.id==='quickSourceModal')e.currentTarget.style.display='none';});
+      document.getElementById('quickSourceModal')?.addEventListener('click',e=>{if(e.target.id==='quickSourceModal')hideQuickStoreModal('quickSourceModal');});
       document.getElementById('closePriceModeBtn')?.addEventListener('click',showPurchaseOverview);
       document.getElementById('quickAddBranchBtn').addEventListener('click',openQuickBranchModal);
       document.getElementById('cancelQuickBranchBtn').addEventListener('click',()=>document.getElementById('quickBranchModal').style.display='none');
@@ -10740,6 +10879,16 @@ window.addEventListener('resize',()=>{
   if(active && typeof setOrderControlsForPanel==='function'){
     setOrderControlsForPanel(active.id);
   }
+});
+
+
+
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  ['quickSourceModal','quickBranchModal'].forEach(id=>{
+    const modal=document.getElementById(id);
+    if(modal?.style.display==='flex')hideQuickStoreModal(id);
+  });
 });
 
 </script>
