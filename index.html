@@ -6565,6 +6565,310 @@ body.quick-store-modal-open #quickBranchModal *{
   box-sizing:border-box !important;
 }
 
+
+
+/* =========================================================
+   v5.3.4 — 手机版点餐区重新设计 + 顶部日期彻底无框
+   ========================================================= */
+@media(max-width:700px){
+
+  /* ---------- 顶部日期：所有项目彻底无框 ---------- */
+  .header .date-box,
+  .header .date-box.date-box-home-style,
+  .header .date-box span,
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather,
+  #dashboardTodayDate,
+  #dashboardTodayDate .dashboard-date-meta,
+  #dashboardTodayDate .dashboard-date-primary,
+  #dashboardTodayDate .dashboard-date-secondary,
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    background:transparent !important;
+    background-image:none !important;
+    border:0 !important;
+    outline:0 !important;
+    box-shadow:none !important;
+  }
+
+  .header .date-box,
+  .header .date-box.date-box-home-style,
+  #dashboardTodayDate{
+    padding:0 !important;
+  }
+
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather,
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    border-radius:0 !important;
+    padding:2px 0 !important;
+  }
+
+  /* 保持两排，但更自然，不像表格 */
+  .header .date-box.date-box-home-style #currentDateDisplay,
+  #dashboardTodayDate .dashboard-date-meta{
+    display:grid !important;
+    grid-template-columns:1.25fr .9fr .9fr !important;
+    grid-template-rows:auto auto !important;
+    column-gap:12px !important;
+    row-gap:6px !important;
+    width:100% !important;
+  }
+
+  .header .global-date-gregorian,
+  #dashboardTodayDate .dashboard-gregorian{
+    grid-column:1 / 3 !important;
+    grid-row:1 !important;
+  }
+
+  .header .global-date-lunar,
+  #dashboardTodayDate .dashboard-date-lunar{
+    grid-column:3 !important;
+    grid-row:1 !important;
+  }
+
+  .header .global-date-weekday,
+  #dashboardTodayDate .dashboard-date-secondary span:nth-child(1){
+    grid-column:1 !important;
+    grid-row:2 !important;
+  }
+
+  .header .global-date-time,
+  #dashboardTodayDate .dashboard-date-secondary span:nth-child(2){
+    grid-column:2 !important;
+    grid-row:2 !important;
+  }
+
+  .header .global-date-weather,
+  #dashboardTodayDate .dashboard-date-secondary span:nth-child(3){
+    grid-column:3 !important;
+    grid-row:2 !important;
+  }
+
+  /* ---------- 点餐区：改成紧凑设置卡 ---------- */
+  .order-section{
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+    gap:10px 12px !important;
+
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+
+    padding:14px !important;
+    margin:0 !important;
+
+    border:1px solid #2e3947 !important;
+    border-radius:20px !important;
+    background:#141b24 !important;
+    box-shadow:none !important;
+  }
+
+  .order-section .form-group{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 !important;
+    gap:5px !important;
+  }
+
+  .order-section .form-group label{
+    margin:0 !important;
+    color:#9eaaba !important;
+    font-size:.72rem !important;
+    font-weight:750 !important;
+    line-height:1.2 !important;
+  }
+
+  .order-section select,
+  .order-section input,
+  .order-section input[type="date"]{
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    height:44px !important;
+    min-height:44px !important;
+
+    padding:0 12px !important;
+    box-sizing:border-box !important;
+
+    border:1px solid #354354 !important;
+    border-radius:14px !important;
+    background:#19212c !important;
+    color:#edf2f7 !important;
+
+    font-size:.92rem !important;
+    font-weight:750 !important;
+    box-shadow:none !important;
+  }
+
+  .order-section input[type="date"]{
+    text-align:center !important;
+  }
+
+  /* 已选 + 提交放同一排，减少垂直占用 */
+  .order-section .selected-summary{
+    grid-column:1 !important;
+
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    min-height:44px !important;
+    height:44px !important;
+
+    margin:0 !important;
+    padding:0 10px !important;
+
+    border:1px solid #334050 !important;
+    border-radius:14px !important;
+    background:#171f29 !important;
+    color:#dce4ee !important;
+
+    font-size:.8rem !important;
+    font-weight:750 !important;
+    text-align:center !important;
+    box-shadow:none !important;
+  }
+
+  .order-section #submitOrderBtn{
+    grid-column:2 !important;
+
+    width:100% !important;
+    min-width:0 !important;
+    height:44px !important;
+    min-height:44px !important;
+
+    margin:0 !important;
+    padding:0 12px !important;
+
+    border:1px solid #4a6094 !important;
+    border-radius:14px !important;
+    background:#3a518d !important;
+    color:#f4f7ff !important;
+
+    font-size:.82rem !important;
+    font-weight:850 !important;
+    box-shadow:none !important;
+  }
+
+  /* 选中的菜 chips 不塞在点餐设置区里 */
+  .order-section .selected-dish-chips{
+    display:none !important;
+  }
+}
+
+@media(max-width:380px){
+  .order-section{
+    grid-template-columns:1fr !important;
+  }
+
+  .order-section .selected-summary,
+  .order-section #submitOrderBtn{
+    grid-column:1 !important;
+  }
+
+  .header .date-box.date-box-home-style #currentDateDisplay,
+  #dashboardTodayDate .dashboard-date-meta{
+    column-gap:8px !important;
+  }
+}
+
+
+
+/* v5.3.5 — 日期资讯 Desktop + Mobile 全部无框 */
+.header .date-box,
+.header .date-box.date-box-home-style,
+.header .date-box span,
+.header .global-date-gregorian,
+.header .global-date-lunar,
+.header .global-date-weekday,
+.header .global-date-time,
+.header .global-date-weather,
+#dashboardTodayDate,
+#dashboardTodayDate .dashboard-date-meta,
+#dashboardTodayDate .dashboard-date-primary,
+#dashboardTodayDate .dashboard-date-secondary,
+#dashboardTodayDate .dashboard-gregorian,
+#dashboardTodayDate .dashboard-date-lunar,
+#dashboardTodayDate .dashboard-date-secondary span{
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  outline:0 !important;
+  box-shadow:none !important;
+}
+
+.header .global-date-gregorian,
+.header .global-date-lunar,
+.header .global-date-weekday,
+.header .global-date-time,
+.header .global-date-weather,
+#dashboardTodayDate .dashboard-gregorian,
+#dashboardTodayDate .dashboard-date-lunar,
+#dashboardTodayDate .dashboard-date-secondary span{
+  border-radius:0 !important;
+}
+
+@media(min-width:701px){
+  .header .date-box.date-box-home-style,
+  #dashboardTodayDate{
+    padding:0 !important;
+  }
+
+  .header .date-box.date-box-home-style #currentDateDisplay{
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:14px !important;
+    width:auto !important;
+  }
+
+  .header .global-date-gregorian,
+  .header .global-date-lunar,
+  .header .global-date-weekday,
+  .header .global-date-time,
+  .header .global-date-weather{
+    width:auto !important;
+    min-width:0 !important;
+    padding:2px 0 !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-meta{
+    display:flex !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:14px !important;
+  }
+
+  #dashboardTodayDate .dashboard-date-primary,
+  #dashboardTodayDate .dashboard-date-secondary{
+    display:flex !important;
+    align-items:center !important;
+    gap:14px !important;
+  }
+
+  #dashboardTodayDate .dashboard-gregorian,
+  #dashboardTodayDate .dashboard-date-lunar,
+  #dashboardTodayDate .dashboard-date-secondary span{
+    width:auto !important;
+    min-width:0 !important;
+    padding:2px 0 !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -7320,7 +7624,7 @@ body.quick-store-modal-open #quickBranchModal *{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbwojf8S9rv78WNKatxN3CymQwTVR9PqvArSpuwBTT2Qqex4EJVXSNr5sARy0vNgykM/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbz_41EI4BRnsQ3-D43HMaGl-NweWRADlV10ewFIJNSZDKnNsYiGwozV0GWnw7k61zU/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
