@@ -7350,10 +7350,10 @@ body.quick-store-modal-open #quickBranchModal *{
 
   <div class="final-decision-section">
     <h4 style="margin-bottom:6px;">🎯 最终菜单确认</h4>
-    <div class="v2-small" style="margin-bottom:7px;">先勾选菜品，再选择早餐 / 午餐 / 晚餐，最后按确认。勾选不会立即保存。</div>
+    <div class="v2-small" style="margin-bottom:7px;">先勾选菜品，再选择早餐 / 午餐 / 晚餐 / 加餐，最后按确认。勾选不会立即保存。</div>
     <div id="finalDecisionContainer"></div>
     <div class="final-confirm-bar">
-      <select id="finalMealType"><option value="">请选择餐别</option><option value="早餐">🌅 早餐</option><option value="午餐">☀️ 午餐</option><option value="晚餐">🌙 晚餐</option></select>
+      <select id="finalMealType"><option value="">请选择餐别</option><option value="早餐">🌅 早餐</option><option value="午餐">☀️ 午餐</option><option value="晚餐">🌙 晚餐</option><option value="加餐">🍵 加餐</option></select>
       <button class="btn" id="confirmFinalMenuBtn">✅ 确认菜单</button>
     </div>
     <button class="btn btn-outline" onclick="exportFinalDecision()" style="width:80%; margin-top:8px; font-size:0.8rem;">📤 导出已确认菜单</button>
@@ -7624,7 +7624,7 @@ body.quick-store-modal-open #quickBranchModal *{
   // ===== v2.4 小票价格模式 =====
   // ===== Google Sheets API =====
   // After deploying Code.gs as a Web App, paste the /exec URL here.
-  const API_URL = 'https://script.google.com/macros/s/AKfycbz_41EI4BRnsQ3-D43HMaGl-NweWRADlV10ewFIJNSZDKnNsYiGwozV0GWnw7k61zU/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbx-uTZ0bfhvbPtF4cKqYLesnBjrhVpFH8Kv8gj4KIPb0VHNRMycytHEYvAuyv_SFyg/exec';
 
   function apiGet(params = {}) {
     return new Promise((resolve, reject) => {
@@ -7632,13 +7632,95 @@ body.quick-store-modal-open #quickBranchModal *{
         reject(new Error('请先在 index.html 设置 API_URL'));
         return;
       }
-      const callbackName = 'gsCallback_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+
+      const action = String(params.action || 'getAll');
+      const callbackName =
+        'gsCallback_' +
+        Date.now() +
+        '_' +
+        Math.random().toString(36).slice(2);
+
       const script = document.createElement('script');
-      const query = new URLSearchParams({ ...params, callback: callbackName }).toString();
-      const timer = setTimeout(() => { cleanup(); reject(new Error('Google Sheets 请求超时')); }, 20000);
-      function cleanup() { clearTimeout(timer); delete window[callbackName]; script.remove(); }
-      window[callbackName] = data => { cleanup(); data && data.success ? resolve(data) : reject(new Error((data && data.error) || 'API request failed')); };
-      script.onerror = () => { cleanup(); reject(new Error('无法连接 Google Apps Script')); };
+      const query = new URLSearchParams({
+        ...params,
+        callback: callbackName
+      }).toString();
+
+      let settled = false;
+      let timeoutTimer = null;
+      let tombstoneTimer = null;
+
+      function safeRemoveScript() {
+        try {
+          if (script.parentNode) script.parentNode.removeChild(script);
+        } catch (_) {}
+      }
+
+      function keepLateCallbackSafe() {
+        // Apps Script may occasionally answer after the client-side timeout.
+        // Keep a harmless callback temporarily so a late JSONP response cannot
+        // throw a cross-origin "Script error." / callback-not-defined error.
+        try {
+          window[callbackName] = function () {
+            console.warn('忽略迟到的 Google Sheets 回应：' + action);
+          };
+        } catch (_) {}
+
+        clearTimeout(tombstoneTimer);
+        tombstoneTimer = setTimeout(() => {
+          try { delete window[callbackName]; } catch (_) {}
+          safeRemoveScript();
+        }, 120000);
+      }
+
+      window[callbackName] = function (data) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutTimer);
+
+        try {
+          if (data && data.success) {
+            resolve(data);
+          } else {
+            reject(new Error(
+              (data && data.error) ||
+              ('API request failed: ' + action)
+            ));
+          }
+        } finally {
+          keepLateCallbackSafe();
+          setTimeout(safeRemoveScript, 1000);
+        }
+      };
+
+      script.async = true;
+
+      script.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutTimer);
+
+        console.error(
+          'Google Sheets JSONP load failed:',
+          action,
+          script.src
+        );
+
+        keepLateCallbackSafe();
+        reject(new Error('Google Sheets JSONP 读取失败：' + action));
+      };
+
+      // Current backend bootstrap is read-only, but Google Apps Script can
+      // still be slow during cold start. Give it more room than the old 20s.
+      timeoutTimer = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+
+        console.warn('Google Sheets 请求超过 60 秒：' + action);
+        keepLateCallbackSafe();
+        reject(new Error('Google Sheets 请求超时：' + action));
+      }, 60000);
+
       script.src = API_URL + '?' + query;
       document.body.appendChild(script);
     });
@@ -7647,7 +7729,7 @@ body.quick-store-modal-open #quickBranchModal *{
   async function apiRequest(action, payload = {}, refreshAction = null) {
     if (!API_URL || API_URL.includes('PASTE_YOUR_')) throw new Error('请先在 index.html 设置 API_URL');
 
-    if (['getAll','getInventory','getStockState','getFamilyMembers','getPurchases','getStores','getOrdersState','getMealSettings','getDishRecipes','getExternalFoods'].includes(action)) {
+    if (['getAll','getInventory','getStockState','getDuplicatePurchaseStock','getFamilyMembers','getPurchases','getStores','getOrdersState','getMealSettings','getDishRecipes','getExternalFoods','getAppStateSnapshot','ping','healthCheck','getApiContract','getMenuStockIntegrity','getWorkbookLayout','getPretestAudit','getSmokeTest','getFunctionalReadiness','getOrderFinalConsistency','getFinalStockCycleAudit','getFinalMenuStockReadiness','getPurchasePriceCycleAudit','getShoppingLoopAudit','getHistoricalStockReconcilePreview','getHistoricalStockForensicPreview','getExternalDiningAudit','getNutritionFinalConsistencyAudit','getCrossPageSyncAudit','getFinalIntegrationAudit','getJointTestReport','getReleaseReadiness','getCoreDataProbe'].includes(action)) {
       return apiGet({ action });
     }
 
@@ -8971,6 +9053,7 @@ function renderInventoryGrid(){
     }
 
     function clearPurchaseForm(){
+      activePurchaseRequestId = '';
       document.getElementById('purchaseDate').value = formatDate(new Date());
       document.getElementById('purchaseSourceType').value = 'Supermarket';
       document.getElementById('purchaseSource').value = '';
@@ -9040,11 +9123,20 @@ function renderInventoryGrid(){
       }
     }
 
+    let activePurchaseRequestId = '';
+
+    function makePurchaseRequestId(){
+      return 'purchase_' + Date.now() + '_' + Math.random().toString(36).slice(2,10);
+    }
+
     async function savePurchaseUI(){
       const btn = document.getElementById('savePurchaseBtn');
       btn.disabled = true;
       try {
+        if (!activePurchaseRequestId) activePurchaseRequestId = makePurchaseRequestId();
+
         const purchase = {
+          requestId: activePurchaseRequestId,
           date: document.getElementById('purchaseDate').value,
           sourceType: document.getElementById('purchaseSourceType').value,
           source: document.getElementById('purchaseSource').value.trim(),
@@ -9065,10 +9157,14 @@ function renderInventoryGrid(){
         if (!purchase.source) return alert('请先选择或添加购买渠道');
         if (!(purchase.qty > 0)) return alert('数量必须大于 0');
         if (purchase.unitPrice < 0) return alert('小票价格不能小于 0');
-        const [data, stockData] = await Promise.all([
-          apiRequest('savePurchase', {purchase}, 'getPurchases'),
-          apiRequest('getStockState')
-        ]);
+        const data = await apiRequest(
+          'savePurchase',
+          {purchase},
+          'getPurchases'
+        );
+
+        // Read stock only AFTER purchase write has completed.
+        const stockData = await apiRequest('getStockState');
 
         applyPurchaseState(data);
         applyStockState(stockData);
@@ -10793,6 +10889,10 @@ function renderMenu() {
     });
 
     let pendingOrder = null;
+
+    function makeOrderRequestId(){
+      return 'order_' + Date.now() + '_' + Math.random().toString(36).slice(2,10);
+    }
     document.getElementById('menuOpenRecordBtn')?.addEventListener('click',openRecordFromMenu);
     document.getElementById('recordBackToMenuBtn')?.addEventListener('click',backToMenuFromRecord);
 
@@ -10806,7 +10906,12 @@ function renderMenu() {
       if (uiStatus) uiStatus.textContent = `✅ 已准备提交 ${dishNames.length} 道菜`;
       document.getElementById('confirmText').innerText = `👤 ${person} | 📅 ${date}`;
       document.getElementById('modalDishList').innerHTML = dishNames.map(d => `🍽️ ${d}`).join('<br>');
-      pendingOrder = { person, date, dishes: dishNames };
+      pendingOrder = {
+        requestId: makeOrderRequestId(),
+        person,
+        date,
+        dishes: dishNames
+      };
       document.getElementById('confirmModal').style.display = 'flex';
     });
 
@@ -10924,7 +11029,7 @@ function renderMenu() {
     }
 
     async function confirmStagedFinalMenu(){
-      const ids=[...stagedFinalIds], meal=document.getElementById('finalMealType').value; if(!ids.length)return alert('请先勾选要加入最终菜单的菜品'); if(!meal)return alert('请选择早餐、午餐或晚餐');
+      const ids=[...stagedFinalIds], meal=document.getElementById('finalMealType').value; if(!ids.length)return alert('请先勾选要加入最终菜单的菜品'); if(!meal)return alert('请选择早餐、午餐、晚餐或加餐');
       const dates=[...new Set(finalDecisions.filter(x=>ids.includes(x.id)).map(x=>x.date))]; if(dates.length>1)return alert('一次只能确认同一天的菜单，请分日期确认');
       const btn=document.getElementById('confirmFinalMenuBtn');setSavingState(btn,true,'确认中…');
       try{const data=await apiRequest('confirmFinalMenu',{ids,meal},'getOrdersState');applyOrdersState(data);stagedFinalIds.clear();renderFinalDecisions();renderShoppingList();renderConfirmedMenus();renderDailyNutrition();alert(`✅ 已确认${meal}菜单`);}catch(err){alert('确认菜单失败：'+err.message);}finally{setSavingState(btn,false);}
@@ -11873,6 +11978,18 @@ document.addEventListener('keydown',e=>{
     if(modal?.style.display==='flex')hideQuickStoreModal(id);
   });
 });
+
+
+
+  /* v6.12.8 HTML runtime diagnostics */
+  window.addEventListener('unhandledrejection', function (event) {
+    try {
+      console.error(
+        'Unhandled Promise Rejection:',
+        event && event.reason ? event.reason : event
+      );
+    } catch (_) {}
+  });
 
 </script>
 
